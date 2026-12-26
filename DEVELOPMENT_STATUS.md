@@ -9,6 +9,7 @@ Version 1.0.0, December 26, 2026.
 | All nine events, rivals on the same physics, qualifying, finals, ties, medals | Automated tests and full automated competitions |
 | Career: 20-week seasons, 10 leagues, training, injuries, aging, coaches, gyms, sponsors, rankings, retirement | Automated tests, including a 20-season run; bot careers; screens reviewed |
 | World record party, and the one global Steve Flix password: granted, revoked, filed offline, beaten mid-celebration, refused | Played end to end against a stand-in server |
+| Trained career Steves on the global record, from World Record mode and top-league meets | Played with a maxed career; every submission re-checked with the server's rule |
 | Ten training games | Each run to its result screen |
 | 50 trick shots | Each solved by brute force with the final physics, and re-proved in the test suite |
 | Quick Flick, World Record, the full five-event Olympics, Party, Daily, Sandbox | Automated play from menu to result |

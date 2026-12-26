@@ -1,7 +1,7 @@
 // Validates a score by replaying its inputs, then stores it. See docs/SUPABASE.md for how to deploy.
 // The physics is imported from this repo, pinned to one commit, so it is exactly the code players run. Bump the commit when src/sim or src/data change.
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { verify, type RankedAttempt } from 'https://raw.githubusercontent.com/tinymana/steve-flix/dce216450f4a9756efee6945e87d12edfe3c7405/src/sim/ranked.ts';
+import { verify, type RankedAttempt } from 'https://raw.githubusercontent.com/tinymana/steve-flix/0c43aab5b52342e75471b3e58331c4dde64bd0a7/src/sim/ranked.ts';
 declare const Deno: { env: { get(k: string): string | undefined }; serve(h: (r: Request) => Promise<Response>): void };
 const env = (k: string) => Deno.env.get(k) ?? '', SERVICE = env('SUPABASE_SERVICE_ROLE_KEY');
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
