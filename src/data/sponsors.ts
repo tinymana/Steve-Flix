@@ -1,0 +1,18 @@
+export type GoalKind = 'wins' | 'pb' | 'perfects' | 'podiums' | 'beat' | 'olympics' | 'distance' | 'finds';
+export interface Sponsor { id: string; name: string; tag: string; color: string; ink: string; req: { rep: number; tier: number; world?: number }; signing: number; weekly: number; weeks: number; goals: { kind: GoalKind; n: number }[]; bonus: number; pitch: string }
+export const SPONSORS: Sponsor[] = [
+  { id: 'tissue', name: 'The Tissue Company', tag: 'We are the tissue company.', color: '#dfe9f2', ink: '#1c2f66', req: { rep: 6, tier: 1 }, signing: 60, weekly: 8, weeks: 10, goals: [{ kind: 'perfects', n: 3 }], bonus: 120, pitch: 'We were going to call it something else, but the meeting ran long.' },
+  { id: 'fuel', name: 'Finger Fuel', tag: 'Drink it with your whole hand.', color: '#ff7a1a', ink: '#ffffff', req: { rep: 22, tier: 2 }, signing: 180, weekly: 20, weeks: 12, goals: [{ kind: 'wins', n: 2 }], bonus: 350, pitch: 'Eleven electrolytes. Four of them discovered by us.' },
+  { id: 'kleen', name: 'Kleen Kings', tag: 'Royalty wipes.', color: '#19a7d8', ink: '#ffffff', req: { rep: 50, tier: 3 }, signing: 420, weekly: 45, weeks: 12, goals: [{ kind: 'podiums', n: 3 }], bonus: 800, pitch: 'Frankly we are conflicted about this sport. Here is a cheque.' },
+  { id: 'justpick', name: 'Just Pick It', tag: 'So we did.', color: '#17171d', ink: '#ffffff', req: { rep: 95, tier: 4 }, signing: 1000, weekly: 90, weeks: 14, goals: [{ kind: 'pb', n: 2 }], bonus: 1800, pitch: 'Our lawyers have asked us to say nothing further about the slogan.' },
+  { id: 'nosebull', name: 'Nose Bull', tag: 'Gives you wind.', color: '#1b3fa8', ink: '#ffd23f', req: { rep: 160, tier: 5 }, signing: 2600, weekly: 210, weeks: 14, goals: [{ kind: 'distance', n: 65 }], bonus: 5000, pitch: 'We once flicked a man off a mountain. He is fine. He is a skeleton in our logo now.' },
+  { id: 'king', name: 'Booger King', tag: 'Have it your way. Please.', color: '#c8202a', ink: '#ffc928', req: { rep: 240, tier: 6 }, signing: 5200, weekly: 420, weeks: 16, goals: [{ kind: 'wins', n: 3 }], bonus: 9000, pitch: 'Comes with a paper crown. You must wear the paper crown.' },
+  { id: 'flicktok', name: 'FlickTok', tag: 'Fifteen seconds of flick.', color: '#0b0b12', ink: '#2bf5e9', req: { rep: 330, tier: 6 }, signing: 7000, weekly: 520, weeks: 12, goals: [{ kind: 'perfects', n: 10 }], bonus: 12000, pitch: 'We need you to do it, but vertical.' },
+  { id: 'power', name: 'PowerPick', tag: 'Dig different.', color: '#6b2bd9', ink: '#ffffff', req: { rep: 450, tier: 7 }, signing: 15000, weekly: 1100, weeks: 16, goals: [{ kind: 'beat', n: 1 }], bonus: 22000, pitch: 'Beat Ivan Flickov, on camera, holding the product.' },
+  { id: 'snotidas', name: 'Snotidas', tag: 'Impossible is mucus.', color: '#0b1b45', ink: '#8ee61c', req: { rep: 620, tier: 8, world: 40 }, signing: 40000, weekly: 2600, weeks: 20, goals: [{ kind: 'podiums', n: 3 }], bonus: 60000, pitch: 'Signature sneaker. It will be the wrong size. They are all the wrong size.' },
+  { id: 'fingour', name: 'Under Fingour', tag: 'Protect this nose.', color: '#22222a', ink: '#ff3b3b', req: { rep: 850, tier: 9, world: 20 }, signing: 90000, weekly: 5200, weeks: 20, goals: [{ kind: 'olympics', n: 1 }], bonus: 160000, pitch: 'Get to the Booger Olympics. We already printed the shirts.' },
+];
+export const GOAL_TEXT: Record<GoalKind, (n: number) => string> = {
+  wins: n => `Win ${n} competitions`, pb: n => `Set ${n} personal bests`, perfects: n => `${n} perfect releases in competition`, podiums: n => `Finish on ${n} podiums`,
+  beat: () => 'Beat Ivan Flickov head to head', olympics: () => 'Qualify for the Booger Olympics', distance: n => `Flick past ${n} m in competition`, finds: n => `Discover ${n} new specimens`,
+};

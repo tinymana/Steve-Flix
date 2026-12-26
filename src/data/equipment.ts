@@ -1,0 +1,88 @@
+import type { Mods } from '../sim/types.ts';
+import type { Look } from './athletes.ts';
+export type Slot = 'chalk' | 'tape' | 'polish' | 'sleeve' | 'tool' | 'weights' | 'recovery' | 'band' | 'shoes' | 'uniform' | 'shades' | 'nail' | 'stache' | 'tattoo' | 'glove' | 'jewelry' | 'hat' | 'belt' | 'celebration' | 'entrance';
+export interface Item { id: string; slot: Slot; name: string; rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary'; price: number; mods?: Mods; train?: number; rest?: number; look?: Partial<Look>; act?: string; req?: { tier?: number; rep?: number; gold?: number; wr?: boolean }; desc: string; swatch?: string }
+export const SLOTS: { id: Slot; name: string; group: 'performance' | 'style' }[] = [
+  { id: 'chalk', name: 'Fingertip chalk', group: 'performance' }, { id: 'tape', name: 'Grip tape', group: 'performance' }, { id: 'polish', name: 'Nail polish', group: 'performance' },
+  { id: 'sleeve', name: 'Aero sleeve', group: 'performance' }, { id: 'tool', name: 'Extraction tools', group: 'performance' }, { id: 'weights', name: 'Training weights', group: 'performance' }, { id: 'recovery', name: 'Recovery gear', group: 'performance' },
+  { id: 'band', name: 'Sweatbands', group: 'style' }, { id: 'shoes', name: 'Sneakers', group: 'style' }, { id: 'uniform', name: 'Uniforms', group: 'style' }, { id: 'shades', name: 'Sunglasses', group: 'style' }, { id: 'nail', name: 'Nail designs', group: 'style' },
+  { id: 'stache', name: 'Mustaches', group: 'style' }, { id: 'tattoo', name: 'Tattoos', group: 'style' }, { id: 'glove', name: 'Gloves', group: 'style' }, { id: 'jewelry', name: 'Jewelry', group: 'style' }, { id: 'hat', name: 'Hats', group: 'style' }, { id: 'belt', name: 'Championship belts', group: 'style' },
+  { id: 'celebration', name: 'Celebrations', group: 'style' }, { id: 'entrance', name: 'Entrances', group: 'style' },
+];
+export const ITEMS: Item[] = [
+  { id: 'chalk1', slot: 'chalk', name: 'Classroom Chalk', rarity: 'common', price: 40, mods: { grip: 5 }, desc: 'Borrowed. Permanently.' },
+  { id: 'chalk2', slot: 'chalk', name: 'Gymnast Grade', rarity: 'uncommon', price: 320, mods: { grip: 10 }, req: { tier: 3 }, desc: 'Leaves a cloud. People love a cloud.' },
+  { id: 'chalk3', slot: 'chalk', name: 'Moon Dust', rarity: 'epic', price: 9500, mods: { grip: 18, speed: .004 }, req: { tier: 7 }, desc: 'From the actual moon. Receipt available.' },
+  { id: 'tape1', slot: 'tape', name: 'Hockey Tape', rarity: 'common', price: 60, mods: { accuracy: 3 }, desc: 'Smells like victory and a rink.' },
+  { id: 'tape2', slot: 'tape', name: 'Kinesio Spiral', rarity: 'rare', price: 1400, mods: { accuracy: 6, grip: 3 }, req: { tier: 5 }, desc: 'Nobody knows if it works. It looks like it works.' },
+  { id: 'tape3', slot: 'tape', name: 'Gecko Weave', rarity: 'epic', price: 14000, mods: { accuracy: 10, grip: 6 }, req: { tier: 8 }, desc: 'Developed with real geckos. They were paid.' },
+  { id: 'polish1', slot: 'polish', name: 'Clear Coat', rarity: 'common', price: 80, mods: { speed: .006 }, desc: 'Lower friction off the nail.' },
+  { id: 'polish2', slot: 'polish', name: 'Racing Lacquer', rarity: 'rare', price: 1900, mods: { speed: .013 }, look: { nail: '#ff4030' }, req: { tier: 5 }, desc: 'Red goes faster. This is settled science.' },
+  { id: 'polish3', slot: 'polish', name: 'Ceramic Glide', rarity: 'legendary', price: 38000, mods: { speed: .022 }, look: { nail: '#bfefff' }, req: { tier: 8 }, desc: 'The same tiles they put on spacecraft, applied by a woman named Denise.' },
+  { id: 'sleeve1', slot: 'sleeve', name: 'Compression Sock', rarity: 'uncommon', price: 260, mods: { drag: -.02 }, req: { tier: 2 }, desc: 'It is a sock.' },
+  { id: 'sleeve2', slot: 'sleeve', name: 'Dimpled Aero Sleeve', rarity: 'rare', price: 3200, mods: { drag: -.045 }, req: { tier: 6 }, desc: 'Golf ball principles. Golf ball smell.' },
+  { id: 'sleeve3', slot: 'sleeve', name: 'Sharkskin Sheath', rarity: 'legendary', price: 46000, mods: { drag: -.08, spin: .05 }, req: { tier: 9 }, desc: 'The shark is fine. The shark is on commission.' },
+  { id: 'tool1', slot: 'tool', name: 'Bent Paperclip', rarity: 'common', price: 25, mods: { extraction: 6 }, desc: 'Every legend starts somewhere unhygienic.' },
+  { id: 'tool2', slot: 'tool', name: 'The Extractinator', rarity: 'rare', price: 1100, mods: { extraction: 14 }, req: { tier: 4 }, desc: 'Seen on television at 3 a.m.' },
+  { id: 'tool3', slot: 'tool', name: "Archaeologist's Kit", rarity: 'epic', price: 12000, mods: { extraction: 24 }, req: { tier: 7 }, desc: 'Tiny brushes. Tiny flags. Enormous patience.' },
+  { id: 'w1', slot: 'weights', name: 'Soup Can Set', rarity: 'common', price: 90, train: .08, desc: 'Training gains +8%. Minestrone.' },
+  { id: 'w2', slot: 'weights', name: 'Chrome Micro-Plates', rarity: 'rare', price: 2400, train: .18, req: { tier: 4 }, desc: 'Training gains +18%.' },
+  { id: 'w3', slot: 'weights', name: 'Meteorite Dumbbells', rarity: 'epic', price: 21000, train: .3, req: { tier: 7 }, desc: 'Training gains +30%. Slightly magnetic.' },
+  { id: 'r1', slot: 'recovery', name: 'Frozen Peas', rarity: 'common', price: 30, rest: 4, desc: 'Weekly recovery +4. Dinner on Friday.' },
+  { id: 'r2', slot: 'recovery', name: 'Knuckle Massager', rarity: 'uncommon', price: 700, rest: 8, req: { tier: 3 }, desc: 'Weekly recovery +8. Loud.' },
+  { id: 'r3', slot: 'recovery', name: 'Cryo Thimble', rarity: 'epic', price: 16000, rest: 15, req: { tier: 7 }, desc: 'Weekly recovery +15. Do not lick.' },
+  { id: 'band-red', slot: 'band', name: 'The Original', rarity: 'common', price: 0, look: { band: '#c8202a' }, swatch: '#c8202a', desc: 'Red terrycloth. A gift from Mom.' },
+  { id: 'band-lime', slot: 'band', name: 'Go For The Green', rarity: 'common', price: 50, look: { band: '#8ee61c' }, swatch: '#8ee61c', desc: 'Says it all.' },
+  { id: 'band-navy', slot: 'band', name: 'Midnight Terry', rarity: 'common', price: 50, look: { band: '#1c2f66' }, swatch: '#1c2f66', desc: 'For night meets.' },
+  { id: 'band-gold', slot: 'band', name: 'Champion Gold', rarity: 'epic', price: 6000, look: { band: '#ffc928' }, swatch: '#ffc928', req: { gold: 1 }, desc: 'Gold medalists only.' },
+  { id: 'shoe-red', slot: 'shoes', name: 'Retro Reds', rarity: 'common', price: 0, look: { shoe: '#d3222c' }, swatch: '#d3222c', desc: 'Oversized. He will grow into them. He is a finger.' },
+  { id: 'shoe-white', slot: 'shoes', name: 'Bleach Hi-Tops', rarity: 'common', price: 90, look: { shoe: '#f4f4f4' }, swatch: '#f4f4f4', desc: 'Clean for exactly one day.' },
+  { id: 'shoe-lime', slot: 'shoes', name: 'Snotidas Glow', rarity: 'uncommon', price: 420, look: { shoe: '#9dff2a' }, swatch: '#9dff2a', desc: 'Visible from space.' },
+  { id: 'shoe-gold', slot: 'shoes', name: 'Golden Spikes', rarity: 'legendary', price: 30000, look: { shoe: '#ffc928' }, swatch: '#ffc928', req: { tier: 8 }, desc: 'Completely impractical. Completely necessary.' },
+  { id: 'kit-classic', slot: 'uniform', name: 'Vintage Mesh', rarity: 'common', price: 0, look: { top: '#f3efe6', trim: '#c8202a', shorts: '#1c2f66', stripe: '#f3efe6' }, swatch: '#f3efe6', desc: 'Found in a box marked DAD 1983.' },
+  { id: 'kit-lime', slot: 'uniform', name: 'Lime Machine', rarity: 'uncommon', price: 300, look: { top: '#8ee61c', trim: '#0b1b45', shorts: '#0b1b45', stripe: '#8ee61c' }, swatch: '#8ee61c', desc: 'Camouflage, in one specific situation.' },
+  { id: 'kit-black', slot: 'uniform', name: 'Night Shift', rarity: 'uncommon', price: 340, look: { top: '#1b1b24', trim: '#ffc928', shorts: '#1b1b24', stripe: '#ffc928' }, swatch: '#1b1b24', desc: 'Slimming, for a finger.' },
+  { id: 'kit-usa', slot: 'uniform', name: 'Team USA', rarity: 'epic', price: 2500, look: { top: '#ffffff', trim: '#c8202a', shorts: '#14306e', stripe: '#c8202a' }, swatch: '#14306e', req: { tier: 7 }, desc: 'National team uniform. Hand on heart. Whole self on heart.' },
+  { id: 'sh1', slot: 'shades', name: 'Aviators', rarity: 'uncommon', price: 260, look: { shades: 'aviator' }, desc: 'For looking at the sun and it looking away.' },
+  { id: 'sh2', slot: 'shades', name: 'Sport Visor', rarity: 'uncommon', price: 260, look: { shades: 'visor' }, desc: 'Wraparound confidence.' },
+  { id: 'sh3', slot: 'shades', name: 'Gold Frames', rarity: 'epic', price: 7000, look: { shades: 'gold' }, req: { tier: 6 }, desc: 'Lenses optional.' },
+  { id: 'n1', slot: 'nail', name: 'Cherry Bomb', rarity: 'common', price: 45, look: { nail: '#e0243a' }, swatch: '#e0243a', desc: 'One coat, all attitude.' },
+  { id: 'n2', slot: 'nail', name: 'Electric Lime', rarity: 'common', price: 45, look: { nail: '#a6ff2b' }, swatch: '#a6ff2b', desc: 'Officials cannot tell if you have loaded.' },
+  { id: 'n3', slot: 'nail', name: 'Midas Tip', rarity: 'rare', price: 1500, look: { nail: '#ffc928' }, swatch: '#ffc928', desc: 'Everything he touches, he flicks.' },
+  { id: 'st1', slot: 'stache', name: 'The Chevron', rarity: 'uncommon', price: 200, look: { stache: 'chevron' }, desc: 'Private investigator energy.' },
+  { id: 'st2', slot: 'stache', name: 'The Handlebar', rarity: 'uncommon', price: 240, look: { stache: 'handlebar' }, desc: 'Steers nothing. Commands everything.' },
+  { id: 'st3', slot: 'stache', name: 'The Walrus', rarity: 'rare', price: 800, look: { stache: 'walrus' }, desc: 'Catches soup.' },
+  { id: 't1', slot: 'tattoo', name: 'MOM', rarity: 'common', price: 120, look: { tattoo: 'mom' }, desc: 'She cried. Not happily.' },
+  { id: 't2', slot: 'tattoo', name: 'Flames', rarity: 'uncommon', price: 300, look: { tattoo: 'flame' }, desc: 'Adds up to zero horsepower.' },
+  { id: 't3', slot: 'tattoo', name: '#1', rarity: 'rare', price: 1600, look: { tattoo: 'one' }, req: { tier: 6 }, desc: 'He is literally the number one.' },
+  { id: 'g1', slot: 'glove', name: 'Racing Gloves', rarity: 'uncommon', price: 280, look: { glove: '#22222a' }, swatch: '#22222a', desc: 'A finger wearing gloves. Think about it. Do not think about it.' },
+  { id: 'g2', slot: 'glove', name: 'Golden Gloves', rarity: 'epic', price: 5200, look: { glove: '#ffc928' }, swatch: '#ffc928', req: { tier: 6 }, desc: 'Wrong sport. Great gloves.' },
+  { id: 'j1', slot: 'jewelry', name: 'Rope Chain', rarity: 'rare', price: 2200, look: { chain: true }, desc: 'Heavier than his first dumbbell.' },
+  { id: 'h1', slot: 'hat', name: 'Beret', rarity: 'uncommon', price: 260, look: { hat: 'beret' }, desc: 'He has started saying "bof".' },
+  { id: 'h2', slot: 'hat', name: 'Top Hat', rarity: 'rare', price: 1300, look: { hat: 'top' }, desc: 'Adds 30 cm. Officials measure from the nail.' },
+  { id: 'h3', slot: 'hat', name: 'The Crown', rarity: 'legendary', price: 60000, look: { hat: 'crown' }, req: { wr: true }, desc: 'World record holders only.' },
+  { id: 'b1', slot: 'belt', name: 'Championship Belt', rarity: 'epic', price: 9000, look: { belt: true }, req: { gold: 1 }, desc: 'Holds up the shorts and the legend.' },
+  { id: 'c-pump', slot: 'celebration', name: 'Double Pump', rarity: 'common', price: 0, act: 'celebrate', desc: 'Two fists. No notes.' },
+  { id: 'c-worm', slot: 'celebration', name: 'The Inchworm', rarity: 'uncommon', price: 350, act: 'worm', desc: 'He was built for this.' },
+  { id: 'c-spin', slot: 'celebration', name: 'The Full Twist', rarity: 'rare', price: 1200, act: 'spin', desc: 'Three hundred and sixty degrees of poor taste.' },
+  { id: 'e-jog', slot: 'entrance', name: 'Light Jog', rarity: 'common', price: 0, act: 'jog', desc: 'Loose. Focused. Slightly late.' },
+  { id: 'e-strut', slot: 'entrance', name: 'The Strut', rarity: 'uncommon', price: 400, act: 'strut', desc: 'Costs nothing to be humble, so he skipped it.' },
+];
+export const itemById = (id: string) => ITEMS.find(i => i.id === id);
+/** Ranked play strips performance gear so everyone flicks on level terms. */
+export const RANKED_MODS: Mods = {};
+
+export const COACHES = [
+  { id: 'none', name: 'Nobody', price: 0, weekly: 0, boost: 0, stats: [] as string[], desc: 'You and a mirror.', tier: 1 },
+  { id: 'uncle', name: 'Uncle Gary', price: 150, weekly: 15, boost: .12, stats: ['power', 'grip'], desc: 'Coached softball once. Shouts "HIPS!" Steve has no hips.', tier: 1 },
+  { id: 'nun', name: 'Sister Agatha', price: 1200, weekly: 60, boost: .2, stats: ['focus', 'accuracy', 'technique'], desc: 'A lifetime of rulers. Has never once raised her voice.', tier: 3 },
+  { id: 'madame', name: 'Madame Souplesse', price: 5200, weekly: 220, boost: .28, stats: ['flexibility', 'recovery', 'stamina'], desc: 'Former ballerina. Former contortionist. Currently disappointed.', tier: 5 },
+  { id: 'bob', name: 'Bob Mucus', price: 26000, weekly: 900, boost: .38, stats: ['power', 'technique', 'extraction', 'accuracy'], desc: 'The broadcaster. Will critique you on air and then again at dinner.', tier: 7 },
+];
+export const GYMS = [
+  { level: 0, name: 'The Bath Mat', price: 0, boost: 0, desc: 'One mat. One soup can. Knock first.', perks: 'Home sweet home' },
+  { level: 1, name: 'The Garage', price: 450, boost: .1, desc: 'Concrete floor, one bulb, a radio that only gets polka.', perks: 'Training +10%' },
+  { level: 2, name: 'The Loft', price: 4200, boost: .22, desc: 'Exposed brick. Exposed pipes. Exposed ambition.', perks: 'Training +22%, recovery +4' },
+  { level: 3, name: 'Flick Performance Center', price: 32000, boost: .36, desc: 'Wind tunnel, nose simulator, a man whose job is towels.', perks: 'Training +36%, recovery +8' },
+  { level: 4, name: 'The Green Palace', price: 240000, boost: .5, desc: 'Private stadium. Trophy hall. A fountain. You can guess what kind.', perks: 'Training +50%, recovery +12' },
+];

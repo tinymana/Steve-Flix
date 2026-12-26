@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#123"><script type="module">
+import * as THREE from 'three'; import { FingerRig } from '/src/gfx/rig.ts'; import { STEVE_LOOK, ATHLETES } from '/src/data/athletes.ts';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(innerWidth,innerHeight); r.shadowMap.enabled=true; r.toneMapping=THREE.ACESFilmicToneMapping; document.body.append(r.domElement);
+const s=new THREE.Scene(); s.background=new THREE.Color('#24406e'); const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.1,100);
+s.add(new THREE.HemisphereLight('#cfe4ff','#a06a50',1.5)); const d=new THREE.DirectionalLight('#fff1dd',3.2); d.position.set(3,6,5); d.castShadow=true; d.shadow.mapSize.set(2048,2048); Object.assign(d.shadow.camera,{left:-6,right:6,top:5,bottom:-5}); d.shadow.normalBias=.02; s.add(d); const b=new THREE.DirectionalLight('#8fd0ff',2); b.position.set(-4,4,-5); s.add(b);
+const f=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:'#b1352c'})); f.rotation.x=-Math.PI/2; f.receiveShadow=true; s.add(f);
+window.show=(list,{cx=0,cy=1.2,cz=9,tx=0,ty=1.15}={})=>{ s.children.filter(c=>c.userData.rig).forEach(c=>s.remove(c)); list.forEach((q,i)=>{ const look={...STEVE_LOOK,...(q.id?ATHLETES.find(a=>a.id===q.id).look:{}),...(q.look||{})}; const g=new FingerRig(look); g.root.userData.rig=1; g.root.position.x=(i-(list.length-1)/2)*(q.gap||1.9); g.root.rotation.y=q.ry||0; g.play(q.a||'idle',9,q.arg||0); g.time=q.w??1; for(let k=0;k<(q.n||90);k++) g.update(1/60); s.add(g.root); }); cam.position.set(cx,cy,cz); cam.lookAt(tx,ty,0); r.render(s,cam); return r.info.render; };
+window.ready=1;
+</script>
