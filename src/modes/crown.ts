@@ -4,13 +4,26 @@ import { audio } from '../core/audio.ts';
 import { crown, filed, refreshCrown, type Crown } from '../core/crown.ts';
 import { configured, flush, submit } from '../core/online.ts';
 import { PHRASE, REVOKED } from '../data/steveflix.ts';
-import type { ReplayRec } from '../career/state.ts';
+import type { Career, ReplayRec } from '../career/state.ts';
+import { WIND_LIMIT, verify } from '../sim/ranked.ts';
 import { flixGranted, sub, wrChallenge } from './play.ts';
 /** Files a new world record with the server and reports who holds the password afterwards. */
 export type Verdict = 'held' | 'filed' | 'beaten' | 'rejected';
-export async function claim(score: number, rec: ReplayRec): Promise<Verdict> {
-  const s = await submit(G.profile, sub('long', score, [rec])); if (s === 'off') return 'held'; if (s === 'queued') return 'filed';
+export async function claim(score: number, rec: ReplayRec, by?: Career): Promise<Verdict> {
+  const s = await submit(G.profile, longSub(score, rec, by)); if (s === 'off') return 'held'; if (s === 'queued') return 'filed';
   const c = await refreshCrown(G.profile); if (!c) return 'filed'; return c.mine ? 'held' : s === 'rejected' ? 'rejected' : 'beaten';
+}
+/** A career flick goes up under the career's name and is replayed with that Steve's own stats. */
+function longSub(score: number, rec: ReplayRec, by?: Career) { const s = sub('long', score, [rec]); return by ? { ...s, name: by.name.slice(0, 18), country: by.country, attempts: s.attempts.map(a => ({ ...a, career: true })) } : s; }
+/** What a career Long Flick is worth on the global board, worked out with the server's own rule: same flick, gear off. */
+export function globalMark(rec: ReplayRec): { score: number; why: string } {
+  if (rec.booger !== 'regulation') return { score: 0, why: '' }; if (Math.hypot(rec.cond.windX, rec.cond.windZ) > WIND_LIMIT) return { score: 0, why: `Too windy for a global mark (over ${WIND_LIMIT} m/s)` };
+  const v = verify('long', [{ event: 'long', input: rec.input, athlete: rec.athlete, cond: rec.cond, booger: rec.booger, setupSeed: rec.setupSeed, reach: rec.reach, attempt: rec.attempt, pressure: rec.pressure, career: true }]); const score = v.ok ? +v.score.toFixed(2) : 0; return { score, why: score ? `Global mark, gear off: ${score.toFixed(2)} m` : v.ok ? 'No global mark: that flick needed the gear' : `No global mark (${v.why})` };
+}
+/** Books a career flick on the global board if it is this player's best. Returns a claim when it beats the whole world. */
+export function fileCareer(rec: ReplayRec, by: Career): { score: number; old: number; oldName: string; claim: Promise<Verdict> } | null {
+  const { score } = globalMark(rec); if (!score || score <= (G.profile.bests.rLong ?? 0)) return null; G.profile.bests.rLong = score; const m = mark();
+  if (score <= m.score) { void submit(G.profile, longSub(score, rec, by)); return null; } G.profile.bests.wrc = Math.max(G.profile.bests.wrc ?? 0, score); return { score, old: m.score, oldName: m.name, claim: claim(score, rec, by) };
 }
 /** The Federation's ruling, shown after the celebration. */
 export async function ruling(claimed: Promise<Verdict>, name: string, value: number): Promise<boolean> {

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { DREAM, LEGEND, dailySpec, verify, type RankedAttempt } from '../src/sim/ranked.ts';
-import { CALM } from '../src/sim/athlete.ts';
+import { CALM, makeAthlete, makeStats, rollConditions } from '../src/sim/athlete.ts';
 import { eventSetup, flick, rapidPoints, scoreFlick } from '../src/sim/scoring.ts';
+import { VENUES } from '../src/data/venues.ts';
 import { REGULATION, boogerById } from '../src/data/boogers.ts';
 const base = (o: Partial<RankedAttempt['input']> = {}): RankedAttempt['input'] => ({ yaw: 0, pitch: 40, tension: 1.05, release: .01, curl: 0, seed: 11, extraction: .8, t0: 1, ...o });
 const wrap = (input: RankedAttempt['input'], o: Partial<RankedAttempt> = {}): RankedAttempt => ({ event: 'long', input, athlete: DREAM, cond: { ...CALM }, booger: 'regulation', setupSeed: 1, reach: 115, attempt: 0, pressure: .3, ...o });
@@ -10,4 +11,13 @@ describe('server-side replay check', () => {
   it('ignores doctored athletes and refuses doctored inputs', () => { const honest = verify('long', [wrap(base())]); const buff = verify('long', [wrap(base(), { athlete: { ...DREAM, stats: { ...DREAM.stats, power: 999 } } })]); expect(buff).toEqual(honest); expect(verify('long', [wrap(base({ tension: 3 }))]).ok).toBe(false); expect(verify('long', [wrap(base(), { cond: { ...CALM, gravity: .1 } })]).ok).toBe(false); expect(verify('long', [wrap(base(), { cond: { ...CALM, windZ: 8 } })]).ok).toBe(false); expect(verify('nonsense', [wrap(base())]).ok).toBe(false); });
   it('replays the daily from its date alone', () => { const d = dailySpec('2026-12-26'); expect(dailySpec('2026-12-26')).toEqual(d); const a = [0, 1, 2].map(i => wrap(base({ seed: i + 3, tension: .8, extraction: .8 }), { event: d.event })); const v = verify('daily', a, d.day); expect(v.ok).toBe(true); const s = a.map((x, i) => scoreFlick(d.event, flick(d.athlete, boogerById(d.booger), d.cond, x.input, eventSetup(d.event, d.reach, d.seed, i), .3), eventSetup(d.event, d.reach, d.seed, i), i).score); if (v.ok && d.event !== 'golden') expect(v.score).toBeCloseTo(d.event === 'precision' ? s.reduce((x, y) => x + y, 0) : Math.max(...s), 6); });
   it('caps rapid fire at human speed', () => { const at = (gap: number) => Array.from({ length: 10 }, (_, i) => wrap(base({ t0: 5 + i * gap, pitch: 38, tension: 1, extraction: .7 }), { event: 'rapid', athlete: LEGEND })); expect(verify('rapid', at(.05)).ok).toBe(false); const v = verify('rapid', at(1)); expect(v.ok && v.score).toBeGreaterThan(80); void rapidPoints; });
+});
+describe('career flicks on the global board', () => {
+  const max = makeAthlete(makeStats(99), { morale: 75 }), go = (athlete: RankedAttempt['athlete'], o: Partial<RankedAttempt> = {}) => verify('long', [wrap(base({ release: .02, tension: 1.05 }), { athlete, career: true, ...o })]), val = (v: ReturnType<typeof verify>) => (v.ok ? v.score : -1);
+  it('rewards training', () => { const at = (n: number) => val(go(makeAthlete(makeStats(n)))); expect(at(40)).toBeLessThan(60); expect(at(80)).toBeGreaterThan(at(40) + 30); expect(at(99)).toBeGreaterThan(at(80) + 20); expect(at(99)).toBeGreaterThan(127.84); });
+  it('matches the flick exactly when Steve wears no gear', () => { const f = flick(max, REGULATION, CALM, base({ release: .02, tension: 1.05 }), eventSetup('long', 115, 1), .3); expect(val(go(max))).toBe(f.sim.official); });
+  it('accepts everything a real top-league meet can produce', () => { for (const v of VENUES) for (let s = 0; s < 40; s++) { const c = rollConditions(v, s * 97 + 5); if (Math.hypot(c.windX, c.windZ) > 4) continue; for (const ex of [1, 99]) { const a = makeAthlete(makeStats(k => (k === 'extraction' ? ex : 99)), { morale: 100, fatigue: 100, injury: .75 }); const r = verify('long', [wrap(base({ extraction: .5 + ex / 220, pitch: 79, tension: 1.25 }), { athlete: a, cond: c, career: true, pressure: 1 })]); expect(r.ok).toBe(true); } } });
+  it('takes the gear off', () => expect(go({ ...max, mods: { speed: .5, drag: -.5 } })).toEqual(go(max)));
+  it('refuses impossible Steves and strong wind', () => { for (const s of [100, 999, 0, NaN, '100' as unknown as number]) expect(go({ ...max, stats: { ...max.stats, power: s } }).ok).toBe(false); expect(go({ ...max, injury: -5 }).ok).toBe(false); expect(go({ ...max, fatigue: -50 }).ok).toBe(false); expect(go({ ...max, morale: 1e6 }).ok).toBe(false); expect(go(undefined as never).ok).toBe(false); expect(go(max, { pressure: -9 }).ok).toBe(false); expect(go(max, { cond: { ...CALM, windZ: 5 } }).ok).toBe(false); });
+  it('leaves the shared Steve alone when no career is claimed', () => expect(verify('long', [wrap(base(), { athlete: max })])).toEqual(verify('long', [wrap(base())])));
 });

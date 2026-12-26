@@ -36,7 +36,7 @@ Deno.serve(async req => {
     if (Math.abs(v.score - s.score) > .05 + v.score * .0005) return say(422, { error: 'score does not match the replay' });
     score = v.score; verified = true;
   } else { if (s.score < 0 || s.score > REPORTED[s.board]!) return say(422, { error: 'out of range' }); score = s.score; }
-  const inputs = verified ? { cond: s.attempts[0]!.cond, reach: s.attempts[0]!.reach, setupSeed: s.attempts[0]!.setupSeed, flicks: s.attempts.map(a => a.input) } : null;
+  const inputs = verified ? { cond: s.attempts[0]!.cond, reach: s.attempts[0]!.reach, setupSeed: s.attempts[0]!.setupSeed, flicks: s.attempts.map(a => a.input), ...(s.attempts[0]!.career === true && { athlete: s.attempts[0]!.athlete, pressure: s.attempts[0]!.pressure }) } : null;
   const { error } = await db.from('steveflix_scores').insert({
     id: s.id, board: s.board, score: Math.round(score * 100) / 100, name: clean(s.name), country: /^[A-Z]{3}$/.test(s.country ?? '') ? s.country : 'UNK',
     device: s.device, day: s.board === 'daily' ? s.day : null, verified,
