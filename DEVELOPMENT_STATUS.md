@@ -13,7 +13,7 @@ Version 1.0.0, December 26, 2026.
 | 50 trick shots | Each solved by brute force with the final physics, and re-proved in the test suite |
 | Quick Flick, World Record, the full five-event Olympics, Party, Daily, Sandbox | Automated play from menu to result |
 | Three save slots, backup recovery, migrations, import and export, refresh | Automated tests and a browser reload |
-| Leaderboard function and database rules | Function run locally with honest and doctored scores; SQL run against a real Postgres engine |
+| Leaderboard function and database rules | Live server: honest long, daily and rapid scores accepted, a doctored score refused, a rude name replaced, a call without the key blocked. Limits and permissions tested on a local Postgres engine |
 | Every enabled button on every menu screen | Automated clicking, no console errors |
 | Phone portrait and landscape, desktop, a sub-folder deploy | Screenshots at 386x540, 390x740, 844x390 and 1280x720 with overflow checks |
 
@@ -21,7 +21,6 @@ Version 1.0.0, December 26, 2026.
 - Real phones and Safari's engine. Testing used Chromium with software rendering, so frame rate on real hardware is unmeasured. Graphics lower themselves if the rate drops.
 - A physical gamepad and controller rumble.
 - Practice mode's flight loop on its own (it is the Sandbox loop with physics locked).
-- Live leaderboards. No Supabase project has been created, so records stay on the device.
 
 ## Known limits
 - Commentary is subtitles, with an optional device voice. The recording manifest is ready; no recordings exist.

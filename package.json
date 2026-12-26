@@ -12,8 +12,7 @@
     "typecheck": "tsc --noEmit",
     "simulate": "node scripts/simulate.ts",
     "solve-tricks": "node scripts/solve-tricks.ts",
-    "voices": "node scripts/voice-manifest.ts",
-    "functions:sync": "node scripts/sync-functions.ts"
+    "voices": "node scripts/voice-manifest.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",

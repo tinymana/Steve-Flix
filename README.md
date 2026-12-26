@@ -42,8 +42,8 @@ Right-drag, or a second finger, orbits the camera. `C` or the camera button chan
 ## Deploy
 Every push to `main` runs the tests, builds and publishes through `.github/workflows/pages.yml`. The repo needs **Settings > Pages > Source: GitHub Actions** and the custom domain `www.steveflix.net`. Asset paths are relative, so the build also works under `/Steve-Flix/`.
 
-## Online leaderboards (optional)
-The game is complete without them. See `docs/SUPABASE.md`.
+## Global leaderboards
+Live on www.steveflix.net. The game is complete without them. See `docs/SUPABASE.md`.
 
 ## Commentary recordings (optional)
 `npm run voices` writes `voices/manifest.json` with every line, speaker and delivery note. Put MP3s in `public/voices/` named by line id, and list the finished ids in `public/voices/index.json`. Anything not listed stays a subtitle.
