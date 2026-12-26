@@ -29,6 +29,8 @@ export const ORIGINALS: Film[] = [
   { title: 'Ivan Watches Paint', year: 2024, genre: 'Slow TV', rating: 'Everybody', mins: 480, line: 'He does not blink. Neither will you.', hue: 220 },
 ];
 export const REVOKED = 'Your access to Steve Flix, a 24/7 film finger flicking good time, has been revoked. Somebody flicked further. They are watching your profile right now.';
+/** Losing a career record. The password itself is global, so this never mentions it. */
+export const DETHRONED = 'Somebody in this career flicked further. The Federation would like its plaque back. And the good tissues.';
 /** Every title is a short film acted out live by the cast. */
 export const REELS: Record<string, { venue: string; anim: string; lines: string[] }> = {
   "The Flickfather": { venue: 'rooftop', anim: 'sulk', lines: ["You come to me, on this, the day of my tissue's wedding.", "And you ask me to flick for free.", "Leave the nail. Take the cannoli."] },

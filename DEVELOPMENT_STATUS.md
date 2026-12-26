@@ -8,7 +8,7 @@ Version 1.0.0, December 26, 2026.
 | Four-stage flick: extraction, aim, tension, release | Played by browser automation, screenshots reviewed |
 | All nine events, rivals on the same physics, qualifying, finals, ties, medals | Automated tests and full automated competitions |
 | Career: 20-week seasons, 10 leagues, training, injuries, aging, coaches, gyms, sponsors, rankings, retirement | Automated tests, including a 20-season run; bot careers; screens reviewed |
-| World record party, Steve Flix access granted and revoked | Played end to end |
+| World record party, and the one global Steve Flix password: granted, revoked, filed offline, beaten mid-celebration, refused | Played end to end against a stand-in server |
 | Ten training games | Each run to its result screen |
 | 50 trick shots | Each solved by brute force with the final physics, and re-proved in the test suite |
 | Quick Flick, World Record, the full five-event Olympics, Party, Daily, Sandbox | Automated play from menu to result |

@@ -19,6 +19,14 @@ Live since December 26, 2026 in the studio's shared **tiny-mana-jams** project. 
 - Gold medals, career earnings and legacy cannot be replayed, so they are stored as unverified and labeled that way.
 - Honest limit: replay proves a flick is physically possible, not that a human timed it.
 
+## The one password
+Steve Flix access belongs to the top verified score on the all-time Longest Flick board, or to Ivan Flickov (127.84 m) until somebody passes him. Rules live in `src/core/crown.ts`, the ceremony in `src/modes/crown.ts`.
+- The holder is checked at launch, on the menu, on the Steve Flix screen and when a World Record run starts. Losing it is announced once.
+- A record set offline is filed and counts only after the server has checked it.
+- Career world records stay inside their career and never unlock it.
+- The website shows the holder's typed name. Deleting that row from `steveflix_scores` hands the password to the next person down.
+- The holder is a browser, not an account. Clearing site data loses the claim, and the score stays on the board.
+
 ## When the physics changes
 The function imports the physics from this repo at one pinned commit. If anything in `src/sim` or `src/data` changes, scores from the new game stop matching the server until the pin moves:
 1. Commit and push the physics change.

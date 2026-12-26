@@ -10,7 +10,7 @@
    "voice_id": ""
   }
  },
- "characters": 9259,
+ "characters": 9272,
  "lines": [
   {
    "id": "intro-01",
@@ -127,7 +127,7 @@
    "cue": "lore",
    "energy": "low",
    "dynamic": false,
-   "text": "Men have wept for it. Women have trained for it. Ivan Flickov has it, and he will not share the password."
+   "text": "Men have wept for it. Women have trained for it. Exactly one finger on Earth has it, and that finger will not share the password."
   },
   {
    "id": "lore-06",
@@ -1306,7 +1306,7 @@
    "cue": "wr",
    "energy": "high",
    "dynamic": true,
-   "text": "{dist} meters! And with it, lifetime access to Steve Flix, a 24/7 film finger flicking good time!"
+   "text": "{dist} meters! And with it, a claim to lifetime access to Steve Flix, a 24/7 film finger flicking good time!"
   },
   {
    "id": "wr-04",
@@ -1477,7 +1477,7 @@
    "cue": "ivan",
    "energy": "low",
    "dynamic": false,
-   "text": "He holds the record, the title and the password."
+   "text": "He is the reason there is a password."
   },
   {
    "id": "win-01",

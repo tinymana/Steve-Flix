@@ -4,7 +4,7 @@ import { EVENTS, eventById, fmtScore } from '../data/events.ts';
 import { venueById } from '../data/venues.ts';
 import { DRILLS, type Drill } from '../data/training.ts';
 import { SPONSORS, type GoalKind } from '../data/sponsors.ts';
-import { REVOKED, PHRASE } from '../data/steveflix.ts';
+import { DETHRONED, PHRASE } from '../data/steveflix.ts';
 import { itemById } from '../data/equipment.ts';
 import { STAT_KEYS, type StatKey } from '../sim/types.ts';
 import { Rng, clamp } from '../sim/rng.ts';
@@ -45,7 +45,7 @@ export function advanceWeek(c: Career): WeekReport {
 }
 function flavourNews(c: Career, r: Rng) { const x = r.pick(c.pros.filter(p => p.featured && !p.retired)); news(c, r.pick([`${x.name} spotted training with "a much larger nose"`, `Scientists: finger-flicking "technically cardio"`, `${x.name} denies glove allegations`, `Tissue sales down 11% as youth participation soars`, `${x.name} unveils signature sneaker, trips over it`, `Poll: 4 in 5 fingers dream of ${PHRASE}`, `Town of ${r.pick(['Dribbleton', 'Upper Sneeze', 'Mucus Falls'])} renames library after athlete who has never been in it`, `Parents' group calls sport "disgusting", requests front-row seats`])); }
 export function simulateFixture(c: Career, f: Fixture, r: Rng) {
-  const L = leagueByTier(f.tier); const field = entrants(c, L, f, r, false); const res = runField(c, L, f, field, r); award(c, L, f, res.table.map(t => t.pro), false); const w = res.table[0]!; let wr: string | null = null, lost = false; const best = res.table.reduce((a, b) => (b.top > a.top ? b : a)); if (best.top > c.records[f.event].value && recordable(f.event)) { lost = c.records[f.event].holder === 'steve'; const old = c.records[f.event]; setRecord(c, f.event, best.top, best.pro.id, best.pro.name, f.venue); wr = best.pro.name; news(c, `WORLD RECORD: ${best.pro.name} takes the ${eventById(f.event).name} mark to ${fmtScore(f.event, best.top)} (was ${fmtScore(f.event, old.value)})`, true); if (lost && f.event === 'long') { c.flixSince = null; c.flixLost++; news(c, REVOKED, true); } } return { winner: w.pro.name, score: fmtScore(f.event, w.score), wr, lost };
+  const L = leagueByTier(f.tier); const field = entrants(c, L, f, r, false); const res = runField(c, L, f, field, r); award(c, L, f, res.table.map(t => t.pro), false); const w = res.table[0]!; let wr: string | null = null, lost = false; const best = res.table.reduce((a, b) => (b.top > a.top ? b : a)); if (best.top > c.records[f.event].value && recordable(f.event)) { lost = c.records[f.event].holder === 'steve'; const old = c.records[f.event]; setRecord(c, f.event, best.top, best.pro.id, best.pro.name, f.venue); wr = best.pro.name; news(c, `WORLD RECORD: ${best.pro.name} takes the ${eventById(f.event).name} mark to ${fmtScore(f.event, best.top)} (was ${fmtScore(f.event, old.value)})`, true); if (lost && f.event === 'long') { c.flixSince = null; c.flixLost++; news(c, DETHRONED, true); } } return { winner: w.pro.name, score: fmtScore(f.event, w.score), wr, lost };
 }
 export const recordable = (e: EventId) => EVENTS.some(x => x.id === e);
 export function setRecord(c: Career, ev: EventId, value: number, holder: string, name: string, venue?: string) { const rec = { value: +value.toFixed(2), holder, name, year: c.year, ...(venue && { venue }) }; c.recordLog.unshift({ event: ev, rec: c.records[ev] }); c.records[ev] = rec; }

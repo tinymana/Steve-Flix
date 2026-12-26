@@ -28,7 +28,7 @@ describe('seasons', () => {
 });
 describe('sponsors and the prize', () => {
   it('pays out when goals are met', () => { const c = mk(); c.rep = 10; refreshOffers(c, new Rng(1)); expect(signSponsor(c, 'tissue')).toBe(true); const b = c.money; expect(goal(c, 'perfects', 3)).toEqual(['The Tissue Company']); expect(c.money).toBe(b + 120); });
-  it('Steve Flix belongs to whoever holds the record', () => { const c = mk(); expect(holdsWR(c)).toBe(false); setRecord(c, 'long', 130, 'steve', 'Steve'); expect(holdsWR(c)).toBe(true); setRecord(c, 'long', 131, 'ivan', 'Ivan Flickov'); expect(holdsWR(c)).toBe(false); });
+  it('a career record belongs to whoever holds it in that career', () => { const c = mk(); expect(holdsWR(c)).toBe(false); setRecord(c, 'long', 130, 'steve', 'Steve'); expect(holdsWR(c)).toBe(true); setRecord(c, 'long', 131, 'ivan', 'Ivan Flickov'); expect(holdsWR(c)).toBe(false); });
   it('is only ever called by its full name', () => { const all = [...LINES.map(l => l.text), ...ATHLETES.map(a => a.bio)].filter(t => t.includes('Steve Flix')); expect(all.length).toBeGreaterThan(3); for (const t of all) for (const x of t.split('Steve Flix').slice(1)) expect(x.startsWith(PHRASE.slice(10)) || x.startsWith(', Chuck?'), t).toBe(true); for (const f of [...FILMS, ...ORIGINALS]) expect(REELS[f.title], f.title).toBeDefined(); });
 });
 describe('saves', () => {
