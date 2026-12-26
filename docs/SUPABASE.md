@@ -5,7 +5,7 @@ Live since December 26, 2026 in the studio's shared **tiny-mana-jams** project. 
 |---|---|
 | Tables `steveflix_scores`, `steveflix_submissions` | `supabase/migrations/20261226000000_steveflix_leaderboards.sql` |
 | Edge function `steveflix-submit` (the only thing that writes) | `supabase/functions/steveflix-submit/index.ts` |
-| `steveflix_board(board, span, device)` (the only thing browsers can read) | same migration |
+| `steveflix_board(board, span, device)` (the only thing browsers can read) | latest migration that defines it |
 | Project URL and publishable key, both public by design | `.env.production` |
 
 `npm run dev` ignores `.env.production`, so local play never posts scores. To turn the boards off, blank those two values and push. The game carries on with local records.
@@ -14,7 +14,7 @@ Live since December 26, 2026 in the studio's shared **tiny-mana-jams** project. 
 - The browser sends the flick's inputs, not just a distance. The function replays them with the same code (`src/sim/ranked.ts`) and stores the distance **it** computes. A score that does not match is refused.
 - Ranked play uses fixed athletes, regulation boogers and no gear, so nobody can submit a stronger Steve.
 - Limits: 12 a minute and 120 a day per device, 40 a minute and 400 a day per network. The same inputs cannot be submitted twice.
-- Each device appears once per board, with its best score. Device ids, hashes and inputs are never exposed.
+- Each device appears once per board, with its best score. The daily board only shows today (UTC), since the event changes daily. Device ids, hashes and inputs are never exposed.
 - Names are public, so the server swaps rude ones and links for "Finger". The word list is short and will miss things. To remove a score, delete its row from `steveflix_scores` in the dashboard.
 - Gold medals, career earnings and legacy cannot be replayed, so they are stored as unverified and labeled that way.
 - Honest limit: replay proves a flick is physically possible, not that a human timed it.
