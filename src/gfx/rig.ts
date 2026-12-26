@@ -9,6 +9,7 @@ let shared: { skin: THREE.Texture; terry: THREE.Texture; mesh: THREE.Texture } |
 const maps = () => (shared ??= { skin: skinBump(), terry: terry(), mesh: meshTex() });
 const std = (color: string, rough = .6, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, ...extra });
 /** Warm light bleeding around the edges, so skin reads as skin and not clay. */
+export { rim as rimMat };
 function rim(m: THREE.MeshStandardMaterial, color: string, k = .5) {
   m.onBeforeCompile = s => { s.uniforms.rimC = { value: new THREE.Color(color).multiplyScalar(k) }; s.fragmentShader = 'uniform vec3 rimC;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float rimF = pow(1.0 - saturate(dot(normalize(vViewPosition), normal)), 2.6); totalEmissiveRadiance += rimC * rimF;'); }; m.customProgramCacheKey = () => 'rim'; return m;
 }
@@ -114,10 +115,10 @@ export class FingerRig {
     const sock = (t: number) => (t > .72 ? ((t > .77 && t < .805) || (t > .83 && t < .865) ? L.trim : '#f4f0e6') : L.skin); const ll = .35 * S * (.8 + .2 * g); this.legs = [new Limb(ll, ll, leg, sock, mat), new Limb(ll, ll, leg, sock, mat)];
     this.shoulders = [this.at(.175, -Math.PI / 2, -.03 * g), this.at(.175, Math.PI / 2, -.03 * g)]; for (const l of [...this.arms, ...this.legs]) this.root.add(l.mesh);
     // shorts: a seat plus two flared legs that follow the thighs
-    const cloth = std(L.shorts, .8, { side: 2 }); const seat = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 16), cloth); seat.scale.set(this.rad(.02) * 1.13, .19 * S, this.rad(.02) * 1.1); seat.position.y = .0; seat.castShadow = true; this.body.add(seat);
+    const cloth = std(L.shorts, .8, { side: 2 }); const seat = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 16), cloth); seat.scale.set(this.rad(.02) * 1.18, .2 * S, this.rad(.02) * 1.17); seat.position.y = .0; seat.castShadow = true; this.body.add(seat);
     const band = new THREE.Mesh(new THREE.TorusGeometry(this.rad(.04) + .03, .02, 8, 36), std(shade(L.shorts, .08), .8)); band.rotation.x = Math.PI / 2; band.position.y = .055 * S; band.scale.y = .97; this.body.add(band);
     const st = tex(canvas(256, 32, (c) => { c.fillStyle = L.shorts; c.fillRect(0, 0, 256, 32); c.fillStyle = L.stripe; for (const x of [58, 72]) c.fillRect(x, 0, 8, 32); c.fillRect(0, 0, 256, 3); })); const st2 = tex(canvas(256, 32, (c) => { c.fillStyle = L.shorts; c.fillRect(0, 0, 256, 32); c.fillStyle = L.stripe; for (const x of [178, 192]) c.fillRect(x, 0, 8, 32); c.fillRect(0, 0, 256, 3); }));
-    const mk = (t: THREE.Texture) => { const pts = [[.125, .05], [.15, -.05], [.165, -.16], [.178, -.265], [.172, -.268]].map(([x, y]) => new THREE.Vector2(x! * g * 1.08, y! * S * 1.05)); const me = new THREE.Mesh(new THREE.LatheGeometry(pts, 26), new THREE.MeshStandardMaterial({ map: t, roughness: .8, side: 2 })); me.castShadow = true; this.root.add(me); return me; }; this.cuffs = [mk(st2), mk(st)];
+    const mk = (t: THREE.Texture) => { const pts = [[.1, -.0], [.14, -.05], [.165, -.16], [.178, -.265], [.172, -.268]].map(([x, y]) => new THREE.Vector2(x! * g * 1.08, y! * S * 1.05)); const me = new THREE.Mesh(new THREE.LatheGeometry(pts, 26), new THREE.MeshStandardMaterial({ map: t, roughness: .8, side: 2 })); me.castShadow = true; this.root.add(me); return me; }; this.cuffs = [mk(st2), mk(st)];
     for (const [i, h] of [this.handL, this.handR].entries()) { this.makeHand(h, i ? 1 : -1, g); this.root.add(h); }
     for (const [i, f] of this.feet.entries()) { this.makeShoe(f, i ? 1 : -1, Math.pow(this.g, .6) * (.86 + .14 * S)); this.root.add(f); }
   }
