@@ -52,7 +52,7 @@ export interface Setup { colliders: Collider[]; goals: Goal[]; stopOnGoal?: bool
 export interface FlickInput {
   yaw: number; pitch: number;  // degrees
   tension: number;             // 0..1.25
-  release: number;             // signed error on the gauge, 0 is dead centre, -1..1
+  release: number;             // signed error on the gauge, 0 is dead center, -1..1
   curl: number;                // -1..1 side spin
   seed: number;
   extraction: number;          // 0..1 specimen quality
@@ -76,8 +76,8 @@ export interface SimResult {
   events: SimEvent[];
   first: Vec3 | null;      // first legal ground contact
   firstT: number;
-  official: number;        // metres to first impact
-  total: number;           // metres to where it ended up
+  official: number;        // meters to first impact
+  total: number;           // meters to where it ended up
   apex: number;
   legal: boolean;          // inside the sector
   goals: { index: number; t: number; accuracy: number }[];

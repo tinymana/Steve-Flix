@@ -139,7 +139,7 @@ function hit(col: Collider, x: number, y: number, z: number, r: number, t: numbe
   let nx = lx - qx, ny = ly - qy, nz = lz - qz, d = Math.hypot(nx, ny, nz), depth: number;
   if (d > r) return null;
   if (d > 1e-6) { nx /= d; ny /= d; nz /= d; depth = r - d; }
-  else { // centre inside: leave by the nearest face
+  else { // center inside: leave by the nearest face
     const dx = hx - Math.abs(lx), dy = hy - Math.abs(ly), dz = hz - Math.abs(lz), m = Math.min(dx, dy, dz);
     nx = ny = nz = 0; if (m === dx) nx = Math.sign(lx) || 1; else if (m === dy) ny = Math.sign(ly) || 1; else nz = Math.sign(lz) || 1; depth = m + r;
   }

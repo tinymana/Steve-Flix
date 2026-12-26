@@ -9,7 +9,7 @@ export const makeAthlete = (stats: Stats, o: Partial<AthleteState> = {}): Athlet
 /** Turn a rival's single ability number and biases into ten attributes. */
 export function rivalStats(def: Pick<AthleteDef, 'id' | 'bias'>, ability: number): Stats {
   const r = new Rng(hash(def.id));
-  return makeStats(k => clamp(Math.round(ability + r.range(-5, 5) + (def.bias[k] ?? 0)), 1, 99));
+  return makeStats(k => clamp(Math.round(ability + r.range(-5, 5) + (def.bias[k] ?? 0)), 1, 96));
 }
 /** Rivals buy gear too: a small bonus that grows with ability, matching what the shop sells at that level. */
 export const rivalMods = (ability: number): Mods => ({ speed: 0.018 * clamp((ability - 30) / 60), drag: 0, grip: 12 * clamp((ability - 20) / 70), accuracy: 6 * clamp((ability - 20) / 70) });

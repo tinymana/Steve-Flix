@@ -1,0 +1,2005 @@
+{
+ "note": "Record each line to public/voices/<file>, then list the finished ids in public/voices/index.json. Lines marked dynamic contain names or numbers, so leave those as subtitles.",
+ "voices": {
+  "CHUCK": {
+   "direction": "Deep, dignified American sports broadcaster in his sixties. Treats this as the most important event in history. Never laughs.",
+   "voice_id": ""
+  },
+  "BOB": {
+   "direction": "Hoarse, delighted ex-athlete. One second from tears at all times. Shouts capitals.",
+   "voice_id": ""
+  }
+ },
+ "characters": 9259,
+ "lines": [
+  {
+   "id": "intro-01",
+   "file": "intro-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "intro",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Good evening and welcome to FLIX SPORTS. I'm Chuck Fleming."
+  },
+  {
+   "id": "intro-02",
+   "file": "intro-02.mp3",
+   "speaker": "BOB",
+   "cue": "intro",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "And I'm Bob Mucus, and I have not washed since qualifying!"
+  },
+  {
+   "id": "intro-03",
+   "file": "intro-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "intro",
+   "energy": "low",
+   "dynamic": true,
+   "text": "We are live at {venue}, where history is about to be flicked."
+  },
+  {
+   "id": "intro-04",
+   "file": "intro-04.mp3",
+   "speaker": "BOB",
+   "cue": "intro",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "You can smell the anticipation, Chuck. It's a bit salty."
+  },
+  {
+   "id": "intro-05",
+   "file": "intro-05.mp3",
+   "speaker": "CHUCK",
+   "cue": "intro",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The athletes are stretched. The tissues are folded. It is time."
+  },
+  {
+   "id": "intro-06",
+   "file": "intro-06.mp3",
+   "speaker": "BOB",
+   "cue": "intro",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I've had goosebumps since breakfast, and I'm not certain they're goosebumps."
+  },
+  {
+   "id": "intro-07",
+   "file": "intro-07.mp3",
+   "speaker": "CHUCK",
+   "cue": "intro",
+   "energy": "low",
+   "dynamic": false,
+   "text": "For those just joining us: yes. This is a real sport."
+  },
+  {
+   "id": "intro-08",
+   "file": "intro-08.mp3",
+   "speaker": "BOB",
+   "cue": "intro",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "My ex-wife said I'd never amount to anything in this game. Hello, Carol!"
+  },
+  {
+   "id": "lore-01",
+   "file": "lore-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "lore",
+   "energy": "low",
+   "dynamic": false,
+   "text": "And of course the holder of the legendary world record receives lifetime access to Steve Flix, a 24/7 film finger flicking good time."
+  },
+  {
+   "id": "lore-02",
+   "file": "lore-02.mp3",
+   "speaker": "BOB",
+   "cue": "lore",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Steve Flix, Chuck? You mean Steve Flix, a 24/7 film finger flicking good time?"
+  },
+  {
+   "id": "lore-03",
+   "file": "lore-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "lore",
+   "energy": "low",
+   "dynamic": false,
+   "text": "I do mean Steve Flix, a 24/7 film finger flicking good time, Bob. I am contractually unable to mean anything else."
+  },
+  {
+   "id": "lore-04",
+   "file": "lore-04.mp3",
+   "speaker": "BOB",
+   "cue": "lore",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I had Steve Flix, a 24/7 film finger flicking good time, for nine glorious days in 1994. I saw things. Beautiful things. Mostly fingers."
+  },
+  {
+   "id": "lore-05",
+   "file": "lore-05.mp3",
+   "speaker": "CHUCK",
+   "cue": "lore",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Men have wept for it. Women have trained for it. Ivan Flickov has it, and he will not share the password."
+  },
+  {
+   "id": "lore-06",
+   "file": "lore-06.mp3",
+   "speaker": "BOB",
+   "cue": "lore",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "They took it away mid-film, Chuck. Mid-FILM. I still don't know who the thumb was."
+  },
+  {
+   "id": "extract-01",
+   "file": "extract-01.mp3",
+   "speaker": "BOB",
+   "cue": "extract",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He's going in, Chuck. Look at that commitment to the nostril."
+  },
+  {
+   "id": "extract-02",
+   "file": "extract-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "extract",
+   "energy": "low",
+   "dynamic": false,
+   "text": "A patient, methodical entry."
+  },
+  {
+   "id": "extract-03",
+   "file": "extract-03.mp3",
+   "speaker": "BOB",
+   "cue": "extract",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "You can't rush the nose. The nose knows. The nose always knows."
+  },
+  {
+   "id": "extract-04",
+   "file": "extract-04.mp3",
+   "speaker": "CHUCK",
+   "cue": "extract",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The surgeon. The archaeologist. The finger."
+  },
+  {
+   "id": "extract-05",
+   "file": "extract-05.mp3",
+   "speaker": "BOB",
+   "cue": "extract",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "My old coach used to say, 'Slow is smooth, and smooth is boogers.'"
+  },
+  {
+   "id": "extract-06",
+   "file": "extract-06.mp3",
+   "speaker": "CHUCK",
+   "cue": "extract",
+   "energy": "low",
+   "dynamic": false,
+   "text": "And there is contact. We have contact."
+  },
+  {
+   "id": "extractGood-01",
+   "file": "extractGood-01.mp3",
+   "speaker": "BOB",
+   "cue": "extractGood",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "OH, that's a clean lift! You could serve dinner off that!"
+  },
+  {
+   "id": "extractGood-02",
+   "file": "extractGood-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "extractGood",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Museum-quality extraction."
+  },
+  {
+   "id": "extractGood-03",
+   "file": "extractGood-03.mp3",
+   "speaker": "BOB",
+   "cue": "extractGood",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Look at the moisture content on that beauty."
+  },
+  {
+   "id": "extractGood-04",
+   "file": "extractGood-04.mp3",
+   "speaker": "CHUCK",
+   "cue": "extractGood",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Intact, glistening and, dare I say, moving."
+  },
+  {
+   "id": "extractGood-05",
+   "file": "extractGood-05.mp3",
+   "speaker": "BOB",
+   "cue": "extractGood",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "That's the kind of pick you tell your grandchildren about, right before they leave the room."
+  },
+  {
+   "id": "extractBad-01",
+   "file": "extractBad-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "extractBad",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He's lost some of the outer crust there."
+  },
+  {
+   "id": "extractBad-02",
+   "file": "extractBad-02.mp3",
+   "speaker": "BOB",
+   "cue": "extractBad",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Too greedy! You can't bully a booger, Chuck!"
+  },
+  {
+   "id": "extractBad-03",
+   "file": "extractBad-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "extractBad",
+   "energy": "low",
+   "dynamic": false,
+   "text": "That specimen has seen better days. Possibly better noses."
+  },
+  {
+   "id": "extractBad-04",
+   "file": "extractBad-04.mp3",
+   "speaker": "BOB",
+   "cue": "extractBad",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Ooh. It's got a wobble to it now. Not a good wobble."
+  },
+  {
+   "id": "sneeze-01",
+   "file": "sneeze-01.mp3",
+   "speaker": "BOB",
+   "cue": "sneeze",
+   "energy": "high",
+   "dynamic": false,
+   "text": "SNEEZE! SNEEZE! EVERYBODY DOWN!"
+  },
+  {
+   "id": "sneeze-02",
+   "file": "sneeze-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "sneeze",
+   "energy": "high",
+   "dynamic": false,
+   "text": "And the nose has filed a formal objection."
+  },
+  {
+   "id": "sneeze-03",
+   "file": "sneeze-03.mp3",
+   "speaker": "BOB",
+   "cue": "sneeze",
+   "energy": "high",
+   "dynamic": false,
+   "text": "That's a category three, Chuck! I felt that in my hair!"
+  },
+  {
+   "id": "sneeze-04",
+   "file": "sneeze-04.mp3",
+   "speaker": "CHUCK",
+   "cue": "sneeze",
+   "energy": "high",
+   "dynamic": false,
+   "text": "Bless you. Bless all of us."
+  },
+  {
+   "id": "aim-01",
+   "file": "aim-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "aim",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Now he reads the air."
+  },
+  {
+   "id": "aim-02",
+   "file": "aim-02.mp3",
+   "speaker": "BOB",
+   "cue": "aim",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He's lining it up like a man hanging a picture of his own face."
+  },
+  {
+   "id": "aim-03",
+   "file": "aim-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "aim",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He's been training his entire life for this one flick."
+  },
+  {
+   "id": "aim-04",
+   "file": "aim-04.mp3",
+   "speaker": "BOB",
+   "cue": "aim",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Forty degrees, that's the sweet spot. That and the inside of a doughnut."
+  },
+  {
+   "id": "aim-05",
+   "file": "aim-05.mp3",
+   "speaker": "CHUCK",
+   "cue": "aim",
+   "energy": "low",
+   "dynamic": false,
+   "text": "A moment of stillness. A finger alone with its thoughts."
+  },
+  {
+   "id": "aim-06",
+   "file": "aim-06.mp3",
+   "speaker": "BOB",
+   "cue": "aim",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He's picked his spot. Ha! Picked. You get it, Chuck?"
+  },
+  {
+   "id": "aim-07",
+   "file": "aim-07.mp3",
+   "speaker": "CHUCK",
+   "cue": "aim",
+   "energy": "low",
+   "dynamic": false,
+   "text": "I got it, Bob. I got it in 1996."
+  },
+  {
+   "id": "windTail-01",
+   "file": "windTail-01.mp3",
+   "speaker": "BOB",
+   "cue": "windTail",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He's got the wind at his back and a monster on his nail."
+  },
+  {
+   "id": "windTail-02",
+   "file": "windTail-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "windTail",
+   "energy": "low",
+   "dynamic": false,
+   "text": "A helping breeze. The gods have opened a window."
+  },
+  {
+   "id": "windTail-03",
+   "file": "windTail-03.mp3",
+   "speaker": "BOB",
+   "cue": "windTail",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "That's free meters, Chuck! Free meters!"
+  },
+  {
+   "id": "windHead-01",
+   "file": "windHead-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "windHead",
+   "energy": "low",
+   "dynamic": false,
+   "text": "A stiff headwind. This will be earned."
+  },
+  {
+   "id": "windHead-02",
+   "file": "windHead-02.mp3",
+   "speaker": "BOB",
+   "cue": "windHead",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "That wind is blowing right back in his face, and so might everything else."
+  },
+  {
+   "id": "windHead-03",
+   "file": "windHead-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "windHead",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The flags are not on his side today."
+  },
+  {
+   "id": "windCross-01",
+   "file": "windCross-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "windCross",
+   "energy": "low",
+   "dynamic": true,
+   "text": "A cruel crosswind here at {venue}."
+  },
+  {
+   "id": "windCross-02",
+   "file": "windCross-02.mp3",
+   "speaker": "BOB",
+   "cue": "windCross",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "You've got to aim at somebody you don't like and let the wind do the rest."
+  },
+  {
+   "id": "windCross-03",
+   "file": "windCross-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "windCross",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He will need to allow for drift."
+  },
+  {
+   "id": "calm-01",
+   "file": "calm-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "calm",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Not a breath of wind. No excuses either."
+  },
+  {
+   "id": "calm-02",
+   "file": "calm-02.mp3",
+   "speaker": "BOB",
+   "cue": "calm",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Dead calm. You could hear a pinky drop."
+  },
+  {
+   "id": "tension-01",
+   "file": "tension-01.mp3",
+   "speaker": "BOB",
+   "cue": "tension",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Look at that BEND! He's practically reading his own shoes!"
+  },
+  {
+   "id": "tension-02",
+   "file": "tension-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "tension",
+   "energy": "low",
+   "dynamic": false,
+   "text": "That is textbook finger extension."
+  },
+  {
+   "id": "tension-03",
+   "file": "tension-03.mp3",
+   "speaker": "BOB",
+   "cue": "tension",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He's shaking, Chuck! I'm shaking! My sandwich is shaking!"
+  },
+  {
+   "id": "tension-04",
+   "file": "tension-04.mp3",
+   "speaker": "CHUCK",
+   "cue": "tension",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The tendon is singing."
+  },
+  {
+   "id": "tension-05",
+   "file": "tension-05.mp3",
+   "speaker": "BOB",
+   "cue": "tension",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "HOLD IT... HOLD IT..."
+  },
+  {
+   "id": "tension-06",
+   "file": "tension-06.mp3",
+   "speaker": "CHUCK",
+   "cue": "tension",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Every fibre of that finger is now a loaded spring."
+  },
+  {
+   "id": "tension-07",
+   "file": "tension-07.mp3",
+   "speaker": "BOB",
+   "cue": "tension",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I pulled that far back once. ONCE."
+  },
+  {
+   "id": "over-01",
+   "file": "over-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "over",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He's past the safe line. This is reckless."
+  },
+  {
+   "id": "over-02",
+   "file": "over-02.mp3",
+   "speaker": "BOB",
+   "cue": "over",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "HE'S IN THE RED! GOOD! SAFETY IS FOR THUMBS!"
+  },
+  {
+   "id": "over-03",
+   "file": "over-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "over",
+   "energy": "low",
+   "dynamic": false,
+   "text": "His physiotherapist has left the building."
+  },
+  {
+   "id": "over-04",
+   "file": "over-04.mp3",
+   "speaker": "BOB",
+   "cue": "over",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "That knuckle is making a noise like a cheap wardrobe!"
+  },
+  {
+   "id": "legendary-01",
+   "file": "legendary-01.mp3",
+   "speaker": "BOB",
+   "cue": "legendary",
+   "energy": "high",
+   "dynamic": false,
+   "text": "OHHHHH MY SWEET MUCOUS MEMBRANE!"
+  },
+  {
+   "id": "legendary-02",
+   "file": "legendary-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "legendary",
+   "energy": "high",
+   "dynamic": false,
+   "text": "That. Is. Immaculate."
+  },
+  {
+   "id": "legendary-03",
+   "file": "legendary-03.mp3",
+   "speaker": "BOB",
+   "cue": "legendary",
+   "energy": "high",
+   "dynamic": false,
+   "text": "THEY'RE GOING TO NAME A HOSPITAL AFTER THAT RELEASE!"
+  },
+  {
+   "id": "legendary-04",
+   "file": "legendary-04.mp3",
+   "speaker": "CHUCK",
+   "cue": "legendary",
+   "energy": "high",
+   "dynamic": false,
+   "text": "I have been in this booth thirty-one years. I have never heard a nail make that sound."
+  },
+  {
+   "id": "legendary-05",
+   "file": "legendary-05.mp3",
+   "speaker": "BOB",
+   "cue": "legendary",
+   "energy": "high",
+   "dynamic": false,
+   "text": "I'M LEAVING MY FAMILY FOR THAT FLICK!"
+  },
+  {
+   "id": "perfect-01",
+   "file": "perfect-01.mp3",
+   "speaker": "BOB",
+   "cue": "perfect",
+   "energy": "high",
+   "dynamic": false,
+   "text": "PERFECT! OFF THE NAIL! PURE!"
+  },
+  {
+   "id": "perfect-02",
+   "file": "perfect-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "perfect",
+   "energy": "high",
+   "dynamic": false,
+   "text": "Struck like a church bell."
+  },
+  {
+   "id": "perfect-03",
+   "file": "perfect-03.mp3",
+   "speaker": "BOB",
+   "cue": "perfect",
+   "energy": "high",
+   "dynamic": false,
+   "text": "That's how you draw it on the chalkboard!"
+  },
+  {
+   "id": "perfect-04",
+   "file": "perfect-04.mp3",
+   "speaker": "CHUCK",
+   "cue": "perfect",
+   "energy": "high",
+   "dynamic": false,
+   "text": "Total energy transfer. Not a drop wasted."
+  },
+  {
+   "id": "perfect-05",
+   "file": "perfect-05.mp3",
+   "speaker": "BOB",
+   "cue": "perfect",
+   "energy": "high",
+   "dynamic": false,
+   "text": "Goodnight, Irene! Goodnight, everybody!"
+  },
+  {
+   "id": "perfect-06",
+   "file": "perfect-06.mp3",
+   "speaker": "CHUCK",
+   "cue": "perfect",
+   "energy": "high",
+   "dynamic": false,
+   "text": "You will not see a cleaner one this season."
+  },
+  {
+   "id": "great-01",
+   "file": "great-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "great",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Crisp. Very crisp."
+  },
+  {
+   "id": "great-02",
+   "file": "great-02.mp3",
+   "speaker": "BOB",
+   "cue": "great",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Ooh, he got all but the corners of that one!"
+  },
+  {
+   "id": "great-03",
+   "file": "great-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "great",
+   "energy": "low",
+   "dynamic": false,
+   "text": "A strong, professional release."
+  },
+  {
+   "id": "great-04",
+   "file": "great-04.mp3",
+   "speaker": "BOB",
+   "cue": "great",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I'd frame that. Not in the lounge. But I'd frame it."
+  },
+  {
+   "id": "good-01",
+   "file": "good-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "good",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Serviceable."
+  },
+  {
+   "id": "good-02",
+   "file": "good-02.mp3",
+   "speaker": "BOB",
+   "cue": "good",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "That'll do, finger. That'll do."
+  },
+  {
+   "id": "good-03",
+   "file": "good-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "good",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He will feel he left something on the nail there."
+  },
+  {
+   "id": "good-04",
+   "file": "good-04.mp3",
+   "speaker": "BOB",
+   "cue": "good",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Decent! Like a decent soup!"
+  },
+  {
+   "id": "early-01",
+   "file": "early-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "early",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He's gone early."
+  },
+  {
+   "id": "early-02",
+   "file": "early-02.mp3",
+   "speaker": "BOB",
+   "cue": "early",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Couldn't wait! Been there! Ask Carol!"
+  },
+  {
+   "id": "early-03",
+   "file": "early-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "early",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The nerves have flicked it for him."
+  },
+  {
+   "id": "early-04",
+   "file": "early-04.mp3",
+   "speaker": "BOB",
+   "cue": "early",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Premature evacuation, Chuck."
+  },
+  {
+   "id": "late-01",
+   "file": "late-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "late",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Held on a fraction too long."
+  },
+  {
+   "id": "late-02",
+   "file": "late-02.mp3",
+   "speaker": "BOB",
+   "cue": "late",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Late! He got attached to it! It happens!"
+  },
+  {
+   "id": "late-03",
+   "file": "late-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "late",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The moment came, waved, and left."
+  },
+  {
+   "id": "late-04",
+   "file": "late-04.mp3",
+   "speaker": "BOB",
+   "cue": "late",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He was still saying goodbye!"
+  },
+  {
+   "id": "disaster-01",
+   "file": "disaster-01.mp3",
+   "speaker": "BOB",
+   "cue": "disaster",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "OH NO. OH NO NO NO. SOMEBODY COVER THE CHILDREN'S EYES."
+  },
+  {
+   "id": "disaster-02",
+   "file": "disaster-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "disaster",
+   "energy": "low",
+   "dynamic": false,
+   "text": "That's going to be a difficult one to explain to his sponsors."
+  },
+  {
+   "id": "disaster-03",
+   "file": "disaster-03.mp3",
+   "speaker": "BOB",
+   "cue": "disaster",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I've seen better launches from a yoghurt lid."
+  },
+  {
+   "id": "disaster-04",
+   "file": "disaster-04.mp3",
+   "speaker": "CHUCK",
+   "cue": "disaster",
+   "energy": "low",
+   "dynamic": false,
+   "text": "We will not be showing the replay. We will be showing the replay."
+  },
+  {
+   "id": "disaster-05",
+   "file": "disaster-05.mp3",
+   "speaker": "BOB",
+   "cue": "disaster",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I think it went IN, Chuck. I think it went back IN."
+  },
+  {
+   "id": "slip-01",
+   "file": "slip-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "slip",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He's slipped! He's lost the nail entirely!"
+  },
+  {
+   "id": "slip-02",
+   "file": "slip-02.mp3",
+   "speaker": "BOB",
+   "cue": "slip",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Like a bar of soap in a prison film!"
+  },
+  {
+   "id": "slip-03",
+   "file": "slip-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "slip",
+   "energy": "low",
+   "dynamic": false,
+   "text": "And there is the price of overpowering it."
+  },
+  {
+   "id": "slip-04",
+   "file": "slip-04.mp3",
+   "speaker": "BOB",
+   "cue": "slip",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "That one's in the car park. That's in somebody's coffee."
+  },
+  {
+   "id": "shatter-01",
+   "file": "shatter-01.mp3",
+   "speaker": "BOB",
+   "cue": "shatter",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "IT EXPLODED! IT JUST EXPLODED!"
+  },
+  {
+   "id": "shatter-02",
+   "file": "shatter-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "shatter",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Structural failure at launch. A hush falls."
+  },
+  {
+   "id": "shatter-03",
+   "file": "shatter-03.mp3",
+   "speaker": "BOB",
+   "cue": "shatter",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Seven boogers for the price of one!"
+  },
+  {
+   "id": "shatter-04",
+   "file": "shatter-04.mp3",
+   "speaker": "CHUCK",
+   "cue": "shatter",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The specimen could not take the strain. Few could."
+  },
+  {
+   "id": "flight-01",
+   "file": "flight-01.mp3",
+   "speaker": "BOB",
+   "cue": "flight",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "GO ON! GO ON, YOU BEAUTIFUL LITTLE GREMLIN!"
+  },
+  {
+   "id": "flight-02",
+   "file": "flight-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "flight",
+   "energy": "low",
+   "dynamic": false,
+   "text": "It climbs."
+  },
+  {
+   "id": "flight-03",
+   "file": "flight-03.mp3",
+   "speaker": "BOB",
+   "cue": "flight",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "LOOK AT IT GLISTEN!"
+  },
+  {
+   "id": "flight-04",
+   "file": "flight-04.mp3",
+   "speaker": "CHUCK",
+   "cue": "flight",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Still travelling."
+  },
+  {
+   "id": "flight-05",
+   "file": "flight-05.mp3",
+   "speaker": "BOB",
+   "cue": "flight",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "It's got a passport stamp by now!"
+  },
+  {
+   "id": "flight-06",
+   "file": "flight-06.mp3",
+   "speaker": "CHUCK",
+   "cue": "flight",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Hanging there, like a question nobody wants to answer."
+  },
+  {
+   "id": "flight-07",
+   "file": "flight-07.mp3",
+   "speaker": "BOB",
+   "cue": "flight",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Somebody call air traffic control!"
+  },
+  {
+   "id": "short-01",
+   "file": "short-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "short",
+   "energy": "low",
+   "dynamic": true,
+   "text": "{dist} meters. He will want that one back."
+  },
+  {
+   "id": "short-02",
+   "file": "short-02.mp3",
+   "speaker": "BOB",
+   "cue": "short",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Aw. It tried."
+  },
+  {
+   "id": "short-03",
+   "file": "short-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "short",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Modest. Let us call it modest."
+  },
+  {
+   "id": "short-04",
+   "file": "short-04.mp3",
+   "speaker": "BOB",
+   "cue": "short",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "My nan's done further than that. By accident."
+  },
+  {
+   "id": "short-05",
+   "file": "short-05.mp3",
+   "speaker": "CHUCK",
+   "cue": "short",
+   "energy": "low",
+   "dynamic": true,
+   "text": "{dist}. The journey of a thousand miles begins with, well, that."
+  },
+  {
+   "id": "mid-01",
+   "file": "mid-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "mid",
+   "energy": "low",
+   "dynamic": true,
+   "text": "{dist} meters. A respectable effort."
+  },
+  {
+   "id": "mid-02",
+   "file": "mid-02.mp3",
+   "speaker": "BOB",
+   "cue": "mid",
+   "energy": "medium",
+   "dynamic": true,
+   "text": "{dist}! That'll pay the bills!"
+  },
+  {
+   "id": "mid-03",
+   "file": "mid-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "mid",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Solid. He is in this contest."
+  },
+  {
+   "id": "mid-04",
+   "file": "mid-04.mp3",
+   "speaker": "BOB",
+   "cue": "mid",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Not bad! Not good either! But not bad!"
+  },
+  {
+   "id": "far-01",
+   "file": "far-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "far",
+   "energy": "low",
+   "dynamic": true,
+   "text": "{dist} meters! That is a serious mark!"
+  },
+  {
+   "id": "far-02",
+   "file": "far-02.mp3",
+   "speaker": "BOB",
+   "cue": "far",
+   "energy": "medium",
+   "dynamic": true,
+   "text": "{dist}! The back rows are ducking!"
+  },
+  {
+   "id": "far-03",
+   "file": "far-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "far",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He has put the field on notice."
+  },
+  {
+   "id": "far-04",
+   "file": "far-04.mp3",
+   "speaker": "BOB",
+   "cue": "far",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "THAT THING HAD A TAIL NUMBER!"
+  },
+  {
+   "id": "huge-01",
+   "file": "huge-01.mp3",
+   "speaker": "BOB",
+   "cue": "huge",
+   "energy": "high",
+   "dynamic": true,
+   "text": "{dist} METRES! ARE YOU KIDDING ME!"
+  },
+  {
+   "id": "huge-02",
+   "file": "huge-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "huge",
+   "energy": "high",
+   "dynamic": true,
+   "text": "{dist} meters. I need a moment."
+  },
+  {
+   "id": "huge-03",
+   "file": "huge-03.mp3",
+   "speaker": "BOB",
+   "cue": "huge",
+   "energy": "high",
+   "dynamic": false,
+   "text": "SOMEBODY CHECK THE TAPE! SOMEBODY CHECK MY PULSE!"
+  },
+  {
+   "id": "huge-04",
+   "file": "huge-04.mp3",
+   "speaker": "CHUCK",
+   "cue": "huge",
+   "energy": "high",
+   "dynamic": false,
+   "text": "That is a distance people move house for."
+  },
+  {
+   "id": "stick-01",
+   "file": "stick-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "stick",
+   "energy": "low",
+   "dynamic": false,
+   "text": "It lands, and it stays landed."
+  },
+  {
+   "id": "stick-02",
+   "file": "stick-02.mp3",
+   "speaker": "BOB",
+   "cue": "stick",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "STUCK IT! Like my cousin at Thanksgiving!"
+  },
+  {
+   "id": "stick-03",
+   "file": "stick-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "stick",
+   "energy": "low",
+   "dynamic": false,
+   "text": "No bounce whatsoever. A very loyal specimen."
+  },
+  {
+   "id": "bounce-01",
+   "file": "bounce-01.mp3",
+   "speaker": "BOB",
+   "cue": "bounce",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "It's still going! BOING! BOING!"
+  },
+  {
+   "id": "bounce-02",
+   "file": "bounce-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "bounce",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Officially it is the first impact that counts. Emotionally, however."
+  },
+  {
+   "id": "bounce-03",
+   "file": "bounce-03.mp3",
+   "speaker": "BOB",
+   "cue": "bounce",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "That one's got somewhere to be!"
+  },
+  {
+   "id": "foul-01",
+   "file": "foul-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "foul",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Foul. Outside the sector."
+  },
+  {
+   "id": "foul-02",
+   "file": "foul-02.mp3",
+   "speaker": "BOB",
+   "cue": "foul",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "FOUL! That's in row F, seat nine! Sorry, madam!"
+  },
+  {
+   "id": "foul-03",
+   "file": "foul-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "foul",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The red flag is up. No mark."
+  },
+  {
+   "id": "foul-04",
+   "file": "foul-04.mp3",
+   "speaker": "BOB",
+   "cue": "foul",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Great distance, wrong direction. Story of my marriage."
+  },
+  {
+   "id": "pb-01",
+   "file": "pb-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "pb",
+   "energy": "high",
+   "dynamic": true,
+   "text": "A new personal best for {name}!"
+  },
+  {
+   "id": "pb-02",
+   "file": "pb-02.mp3",
+   "speaker": "BOB",
+   "cue": "pb",
+   "energy": "high",
+   "dynamic": false,
+   "text": "PERSONAL BEST! Ring your mother! RING EVERYBODY'S MOTHER!"
+  },
+  {
+   "id": "pb-03",
+   "file": "pb-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "pb",
+   "energy": "high",
+   "dynamic": false,
+   "text": "His mother must be incredibly proud."
+  },
+  {
+   "id": "pb-04",
+   "file": "pb-04.mp3",
+   "speaker": "BOB",
+   "cue": "pb",
+   "energy": "high",
+   "dynamic": false,
+   "text": "He's never been that far in his LIFE, Chuck! I've seen his passport!"
+  },
+  {
+   "id": "pb-05",
+   "file": "pb-05.mp3",
+   "speaker": "CHUCK",
+   "cue": "pb",
+   "energy": "high",
+   "dynamic": false,
+   "text": "The best flick of his career, and he has flicked a great deal."
+  },
+  {
+   "id": "wr-01",
+   "file": "wr-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "wr",
+   "energy": "high",
+   "dynamic": false,
+   "text": "WE HAVE JUST WITNESSED THE LONGEST FLICK IN HUMAN HISTORY!"
+  },
+  {
+   "id": "wr-02",
+   "file": "wr-02.mp3",
+   "speaker": "BOB",
+   "cue": "wr",
+   "energy": "high",
+   "dynamic": false,
+   "text": "THE RECORD IS GONE! IT'S GONE! IT'S IN THE BIN! IT'S HISTORY! I'M CRYING! IT'S SALTY!"
+  },
+  {
+   "id": "wr-03",
+   "file": "wr-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "wr",
+   "energy": "high",
+   "dynamic": true,
+   "text": "{dist} meters! And with it, lifetime access to Steve Flix, a 24/7 film finger flicking good time!"
+  },
+  {
+   "id": "wr-04",
+   "file": "wr-04.mp3",
+   "speaker": "BOB",
+   "cue": "wr",
+   "energy": "high",
+   "dynamic": false,
+   "text": "GET THIS FINGER A PASSWORD!"
+  },
+  {
+   "id": "wr-05",
+   "file": "wr-05.mp3",
+   "speaker": "CHUCK",
+   "cue": "wr",
+   "energy": "high",
+   "dynamic": false,
+   "text": "Where were you when it happened? I was here. I will always have been here."
+  },
+  {
+   "id": "nearWr-01",
+   "file": "nearWr-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "nearWr",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Oh, that is within touching distance of the world record!"
+  },
+  {
+   "id": "nearWr-02",
+   "file": "nearWr-02.mp3",
+   "speaker": "BOB",
+   "cue": "nearWr",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I thought that was it, Chuck! I'd started taking my shirt off!"
+  },
+  {
+   "id": "nearWr-03",
+   "file": "nearWr-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "nearWr",
+   "energy": "low",
+   "dynamic": true,
+   "text": "{wr} still stands. But it is sweating."
+  },
+  {
+   "id": "aiGood-01",
+   "file": "aiGood-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "aiGood",
+   "energy": "low",
+   "dynamic": true,
+   "text": "{rival} answers with {dist} meters."
+  },
+  {
+   "id": "aiGood-02",
+   "file": "aiGood-02.mp3",
+   "speaker": "BOB",
+   "cue": "aiGood",
+   "energy": "medium",
+   "dynamic": true,
+   "text": "{rival} means BUSINESS today! {dist}!"
+  },
+  {
+   "id": "aiGood-03",
+   "file": "aiGood-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "aiGood",
+   "energy": "low",
+   "dynamic": true,
+   "text": "Superb from {rival}."
+  },
+  {
+   "id": "aiGood-04",
+   "file": "aiGood-04.mp3",
+   "speaker": "BOB",
+   "cue": "aiGood",
+   "energy": "medium",
+   "dynamic": true,
+   "text": "That's {rival} for you. Built different. Built mostly of callus."
+  },
+  {
+   "id": "aiBad-01",
+   "file": "aiBad-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "aiBad",
+   "energy": "low",
+   "dynamic": true,
+   "text": "{rival} will be disappointed with {dist}."
+  },
+  {
+   "id": "aiBad-02",
+   "file": "aiBad-02.mp3",
+   "speaker": "BOB",
+   "cue": "aiBad",
+   "energy": "medium",
+   "dynamic": true,
+   "text": "Oh, {rival}. Oh, honey. No."
+  },
+  {
+   "id": "aiBad-03",
+   "file": "aiBad-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "aiBad",
+   "energy": "low",
+   "dynamic": true,
+   "text": "Not the response {rival} was looking for."
+  },
+  {
+   "id": "aiBad-04",
+   "file": "aiBad-04.mp3",
+   "speaker": "BOB",
+   "cue": "aiBad",
+   "energy": "medium",
+   "dynamic": true,
+   "text": "{rival} is looking at the nail. It's not the nail, {rival}. It's you."
+  },
+  {
+   "id": "thumb-01",
+   "file": "thumb-01.mp3",
+   "speaker": "BOB",
+   "cue": "thumb",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Thumb Diesel! Say what you like, just don't say he's not a finger!"
+  },
+  {
+   "id": "thumb-02",
+   "file": "thumb-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "thumb",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Thumb Diesel steps up, and the officials step back."
+  },
+  {
+   "id": "thumb-03",
+   "file": "thumb-03.mp3",
+   "speaker": "BOB",
+   "cue": "thumb",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He once flicked one so hard it came back as a different color."
+  },
+  {
+   "id": "ivan-01",
+   "file": "ivan-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "ivan",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Ivan Flickov. The Iron Digit. He has not blinked since the anthem."
+  },
+  {
+   "id": "ivan-02",
+   "file": "ivan-02.mp3",
+   "speaker": "BOB",
+   "cue": "ivan",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He looked at me in the car park once. I gave him my car."
+  },
+  {
+   "id": "ivan-03",
+   "file": "ivan-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "ivan",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He holds the record, the title and the password."
+  },
+  {
+   "id": "win-01",
+   "file": "win-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "win",
+   "energy": "high",
+   "dynamic": true,
+   "text": "{name} is your champion!"
+  },
+  {
+   "id": "win-02",
+   "file": "win-02.mp3",
+   "speaker": "BOB",
+   "cue": "win",
+   "energy": "high",
+   "dynamic": false,
+   "text": "HE'S DONE IT! THE LITTLE POINTER'S DONE IT!"
+  },
+  {
+   "id": "win-03",
+   "file": "win-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "win",
+   "energy": "high",
+   "dynamic": false,
+   "text": "From a bath mat to the top of the podium."
+  },
+  {
+   "id": "win-04",
+   "file": "win-04.mp3",
+   "speaker": "BOB",
+   "cue": "win",
+   "energy": "high",
+   "dynamic": false,
+   "text": "Somebody hug him! Carefully! He's still loaded!"
+  },
+  {
+   "id": "win-05",
+   "file": "win-05.mp3",
+   "speaker": "CHUCK",
+   "cue": "win",
+   "energy": "high",
+   "dynamic": false,
+   "text": "Somewhere tonight, a little finger is watching this and dreaming."
+  },
+  {
+   "id": "podium-01",
+   "file": "podium-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "podium",
+   "energy": "low",
+   "dynamic": true,
+   "text": "A medal for {name}. Remarkable scenes."
+  },
+  {
+   "id": "podium-02",
+   "file": "podium-02.mp3",
+   "speaker": "BOB",
+   "cue": "podium",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He's going to be insufferable and he's EARNED it!"
+  },
+  {
+   "id": "podium-03",
+   "file": "podium-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "podium",
+   "energy": "low",
+   "dynamic": false,
+   "text": "It goes around the neck, or whatever part of him that is."
+  },
+  {
+   "id": "lose-01",
+   "file": "lose-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "lose",
+   "energy": "low",
+   "dynamic": true,
+   "text": "No medal today for {name}."
+  },
+  {
+   "id": "lose-02",
+   "file": "lose-02.mp3",
+   "speaker": "BOB",
+   "cue": "lose",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Chin up! Do fingers have chins? Chin up!"
+  },
+  {
+   "id": "lose-03",
+   "file": "lose-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "lose",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He will be back. They always come back."
+  },
+  {
+   "id": "lose-04",
+   "file": "lose-04.mp3",
+   "speaker": "BOB",
+   "cue": "lose",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "It's not whether you win or lose, Chuck, it's… no, it's whether you win."
+  },
+  {
+   "id": "crowd-01",
+   "file": "crowd-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "crowd",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Listen to this crowd."
+  },
+  {
+   "id": "crowd-02",
+   "file": "crowd-02.mp3",
+   "speaker": "BOB",
+   "cue": "crowd",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "They've got foam fingers, Chuck! Actual fingers waving foam fingers! It's too much!"
+  },
+  {
+   "id": "crowd-03",
+   "file": "crowd-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "crowd",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Ninety thousand digits, standing as one hand."
+  },
+  {
+   "id": "crowd-04",
+   "file": "crowd-04.mp3",
+   "speaker": "BOB",
+   "cue": "crowd",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "There's a bloke up there with a sign that just says NOSE. I love him."
+  },
+  {
+   "id": "target-01",
+   "file": "target-01.mp3",
+   "speaker": "BOB",
+   "cue": "target",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "RIGHT in the middle! Like he posted it!"
+  },
+  {
+   "id": "target-02",
+   "file": "target-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "target",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Pinpoint."
+  },
+  {
+   "id": "target-03",
+   "file": "target-03.mp3",
+   "speaker": "BOB",
+   "cue": "target",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "You could thread a needle with that man! If he had anyone to hold it!"
+  },
+  {
+   "id": "miss-01",
+   "file": "miss-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "miss",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Off target."
+  },
+  {
+   "id": "miss-02",
+   "file": "miss-02.mp3",
+   "speaker": "BOB",
+   "cue": "miss",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He missed by a country nostril."
+  },
+  {
+   "id": "miss-03",
+   "file": "miss-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "miss",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The target remains untroubled."
+  },
+  {
+   "id": "bin-01",
+   "file": "bin-01.mp3",
+   "speaker": "BOB",
+   "cue": "bin",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "NOTHING BUT TRASH!"
+  },
+  {
+   "id": "bin-02",
+   "file": "bin-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "bin",
+   "energy": "low",
+   "dynamic": false,
+   "text": "In the bin. The highest honor."
+  },
+  {
+   "id": "bin-03",
+   "file": "bin-03.mp3",
+   "speaker": "BOB",
+   "cue": "bin",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "SWISH! SPLOSH! Whatever that noise was!"
+  },
+  {
+   "id": "hoop-01",
+   "file": "hoop-01.mp3",
+   "speaker": "BOB",
+   "cue": "hoop",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "THROUGH THE HOOP! LIKE A DISGUSTING DOLPHIN!"
+  },
+  {
+   "id": "hoop-02",
+   "file": "hoop-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "hoop",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Clean through."
+  },
+  {
+   "id": "hoop-03",
+   "file": "hoop-03.mp3",
+   "speaker": "BOB",
+   "cue": "hoop",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He's threaded it, Chuck!"
+  },
+  {
+   "id": "rapid-01",
+   "file": "rapid-01.mp3",
+   "speaker": "BOB",
+   "cue": "rapid",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "LOOK AT HIM GO! IT'S LIKE A LAWN SPRINKLER!"
+  },
+  {
+   "id": "rapid-02",
+   "file": "rapid-02.mp3",
+   "speaker": "CHUCK",
+   "cue": "rapid",
+   "energy": "low",
+   "dynamic": false,
+   "text": "A relentless rhythm."
+  },
+  {
+   "id": "rapid-03",
+   "file": "rapid-03.mp3",
+   "speaker": "BOB",
+   "cue": "rapid",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I can't count that fast, Chuck! I can't count that slow!"
+  },
+  {
+   "id": "filler-01",
+   "file": "filler-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "filler",
+   "energy": "low",
+   "dynamic": false,
+   "text": "A reminder that our coverage is brought to you by The Tissue Company. They are the tissue company."
+  },
+  {
+   "id": "filler-02",
+   "file": "filler-02.mp3",
+   "speaker": "BOB",
+   "cue": "filler",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I still do it at home, Chuck. Recreationally."
+  },
+  {
+   "id": "filler-03",
+   "file": "filler-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "filler",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The groundskeeper here has asked us to mention that he did not sign up for this."
+  },
+  {
+   "id": "filler-04",
+   "file": "filler-04.mp3",
+   "speaker": "BOB",
+   "cue": "filler",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "You know what this sport needs? Napkins."
+  },
+  {
+   "id": "filler-05",
+   "file": "filler-05.mp3",
+   "speaker": "CHUCK",
+   "cue": "filler",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The rulebook runs to eleven hundred pages. Nine hundred concern hygiene."
+  },
+  {
+   "id": "filler-06",
+   "file": "filler-06.mp3",
+   "speaker": "BOB",
+   "cue": "filler",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I'm in the Hall of Fame, you know. Not the building. They won't let me in the building."
+  },
+  {
+   "id": "filler-07",
+   "file": "filler-07.mp3",
+   "speaker": "CHUCK",
+   "cue": "filler",
+   "energy": "low",
+   "dynamic": false,
+   "text": "We have had several letters."
+  },
+  {
+   "id": "filler-08",
+   "file": "filler-08.mp3",
+   "speaker": "BOB",
+   "cue": "filler",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I've got a good feeling about this one, and a strange feeling about lunch."
+  },
+  {
+   "id": "rain-01",
+   "file": "rain-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "rain",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Rain falling now. Everything is a little slicker."
+  },
+  {
+   "id": "rain-02",
+   "file": "rain-02.mp3",
+   "speaker": "BOB",
+   "cue": "rain",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Wet conditions, Chuck! Wetter than usual, I mean!"
+  },
+  {
+   "id": "snow-01",
+   "file": "snow-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "snow",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Snow in the air. That specimen will be solid before it lands."
+  },
+  {
+   "id": "snow-02",
+   "file": "snow-02.mp3",
+   "speaker": "BOB",
+   "cue": "snow",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "It's so cold my mustache is a weapon!"
+  },
+  {
+   "id": "night-01",
+   "file": "night-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "night",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Under the lights. It feels bigger under the lights."
+  },
+  {
+   "id": "night-02",
+   "file": "night-02.mp3",
+   "speaker": "BOB",
+   "cue": "night",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Everything's more dramatic at night. Flicking. Cheese. Everything."
+  },
+  {
+   "id": "pressure-01",
+   "file": "pressure-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "pressure",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The final attempt. Everything he has worked for sits on that nail."
+  },
+  {
+   "id": "pressure-02",
+   "file": "pressure-02.mp3",
+   "speaker": "BOB",
+   "cue": "pressure",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "This is it! LAST ONE! No pressure! ALL THE PRESSURE!"
+  },
+  {
+   "id": "pressure-03",
+   "file": "pressure-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "pressure",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He needs this. You can see it in his eyebrows."
+  },
+  {
+   "id": "pressure-04",
+   "file": "pressure-04.mp3",
+   "speaker": "BOB",
+   "cue": "pressure",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "I'd have fainted by now. I DID faint, in '91."
+  },
+  {
+   "id": "tired-01",
+   "file": "tired-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "tired",
+   "energy": "low",
+   "dynamic": false,
+   "text": "He looks weary. The knuckle is heavy."
+  },
+  {
+   "id": "tired-02",
+   "file": "tired-02.mp3",
+   "speaker": "BOB",
+   "cue": "tired",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "He's running on fumes, and I don't want to know whose."
+  },
+  {
+   "id": "rookie-01",
+   "file": "rookie-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "rookie",
+   "energy": "low",
+   "dynamic": false,
+   "text": "A young unknown out of a family bathroom."
+  },
+  {
+   "id": "rookie-02",
+   "file": "rookie-02.mp3",
+   "speaker": "BOB",
+   "cue": "rookie",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "Scrawny little fella! Look at him! I love him! I'd die for him!"
+  },
+  {
+   "id": "olympics-01",
+   "file": "olympics-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "olympics",
+   "energy": "low",
+   "dynamic": false,
+   "text": "The Booger Olympics. Four years of digging for one afternoon of glory."
+  },
+  {
+   "id": "olympics-02",
+   "file": "olympics-02.mp3",
+   "speaker": "BOB",
+   "cue": "olympics",
+   "energy": "medium",
+   "dynamic": false,
+   "text": "The torch is lit, the anthem's been hummed through one nostril. LET'S GO!"
+  },
+  {
+   "id": "interview-01",
+   "file": "interview-01.mp3",
+   "speaker": "CHUCK",
+   "cue": "interview",
+   "energy": "low",
+   "dynamic": true,
+   "text": "{name}, talk us through it."
+  },
+  {
+   "id": "interview-02",
+   "file": "interview-02.mp3",
+   "speaker": "BOB",
+   "cue": "interview",
+   "energy": "medium",
+   "dynamic": true,
+   "text": "{name}! What does it TASTE like? Victory, I mean!"
+  },
+  {
+   "id": "interview-03",
+   "file": "interview-03.mp3",
+   "speaker": "CHUCK",
+   "cue": "interview",
+   "energy": "low",
+   "dynamic": false,
+   "text": "Any message for the fans at home?"
+  }
+ ]
+}

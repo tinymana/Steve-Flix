@@ -20,10 +20,10 @@ export class Engine {
   resize() {
     const w = innerWidth, h = innerHeight; const cap = { low: 1, medium: 1.75, high: 2 }[this.quality]; const pr = Math.max(.7, Math.min(devicePixelRatio || 1, cap) - this.drop); this.renderer.setPixelRatio(pr); this.renderer.setSize(w, h); this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
     this.composer?.dispose(); this.composer = null; this.bokeh = null;
-    if (this.quality === 'high') { const rt = new THREE.WebGLRenderTarget(w * pr, h * pr, { type: THREE.HalfFloatType, samples: 4 }); const c = new EffectComposer(this.renderer, rt); c.addPass(new RenderPass(this.scene, this.camera)); this.bokeh = new BokehPass(this.scene, this.camera, { focus: 6, aperture: .0006, maxblur: .006 }); this.bokeh.enabled = false; c.addPass(this.bokeh); c.addPass(new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), .32, .5, .92)); c.addPass(new OutputPass()); this.composer = c; }
+    if (this.quality === 'high') { const rt = new THREE.WebGLRenderTarget(w * pr, h * pr, { type: THREE.HalfFloatType, samples: 4 }); const c = new EffectComposer(this.renderer, rt); c.addPass(new RenderPass(this.scene, this.camera)); this.bokeh = new BokehPass(this.scene, this.camera, { focus: 6, aperture: .0006, maxblur: .006 }); this.bokeh.enabled = false; c.addPass(this.bokeh); c.addPass(new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), .2, .45, .95)); c.addPass(new OutputPass()); this.composer = c; }
   }
   get portrait() { return innerHeight > innerWidth; }
-  start() { this.last = performance.now(); const loop = (t: number) => { this.raf = requestAnimationFrame(loop); if (this.manual) return; const raw = Math.min(.1, (t - this.last) / 1000); this.last = t; if (document.hidden || this.paused) return; this.step(raw); }; this.raf = requestAnimationFrame(loop); }
+  start() { this.last = performance.now(); const loop = (t: number) => { this.raf = requestAnimationFrame(loop); if (this.manual) return; const raw = Math.max(0, Math.min(.1, (t - this.last) / 1000)); this.last = t; if (document.hidden || this.paused) return; this.step(raw); }; this.raf = requestAnimationFrame(loop); }
   stop() { cancelAnimationFrame(this.raf); }
   /** One frame. Tests call this directly with a fixed step. */
   step(raw: number, draw = true) {

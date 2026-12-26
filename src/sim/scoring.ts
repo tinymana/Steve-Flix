@@ -13,7 +13,7 @@ export function flick(a: AthleteState, b: BoogerProps, c: Conditions, input: Fli
   const launch = computeLaunch(a, b, input, c, pressure);
   return { input, launch, sim: simulate(launch, b, c, setup, input.t0) };
 }
-/** What stands on the field for an event. `reach` is the level's typical long flick in metres. */
+/** What stands on the field for an event. `reach` is the level's typical long flick in meters. */
 export function eventSetup(ev: EventId, reach: number, seed: number, attempt = 0): Setup {
   const r = new Rng(seed ^ 0x9e37);
   if (ev === 'precision') return { colliders: [], goals: [.42, .6, .78].map((f, i) => ({ type: 'disc', pos: [r.range(-.13, .13) * reach * f, 0, reach * f], r: [3.4, 2.9, 2.4][i]! * (0.62 + reach / 130), rings: 4 }) as Goal) };

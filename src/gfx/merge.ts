@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-/** Collects lots of small coloured shapes and bakes them into a few draw calls. */
+/** Collects lots of small colored shapes and bakes them into a few draw calls. */
 export class Batch {
   private parts = new Map<string, THREE.BufferGeometry[]>(); private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private e = new THREE.Euler();
   add(g: THREE.BufferGeometry, color: THREE.ColorRepresentation, pos: [number, number, number], rot: [number, number, number] = [0, 0, 0], scale: number | [number, number, number] = 1, kind = 'matte') {

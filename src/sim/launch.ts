@@ -31,7 +31,7 @@ export function slipChance(a: AthleteState, tension: number): number {
   return clamp(over ** 1.4 * B.launch.slipBase * (1.08 - 0.82 * grip) + a.fatigue / 100 * 0.05 * (1 - a.stats.stamina / 100), 0, 0.9);
 }
 
-/** Metres per second leaving the nail for a dead-centre release with no wind or scatter. */
+/** Metres per second leaving the nail for a dead-center release with no wind or scatter. */
 export function cleanSpeed(a: AthleteState, b: BoogerProps, tension: number): number {
   const L = B.launch, s = a.stats;
   const t = clamp(tension, 0, L.maxTension);

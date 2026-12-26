@@ -22,7 +22,7 @@ export class VenueScene {
     const bath = v.kit === 'bathroom'; const hemi = new THREE.HemisphereLight(bath ? '#f4f6ea' : L.sky, bath ? '#b08a5c' : L.gnd, indoor ? 1.5 : bath ? 1.35 : L.hemi); this.group.add(hemi); this.sun = new THREE.DirectionalLight(indoor ? '#fff6e6' : bath ? '#ffd9a0' : L.sun, indoor ? 2.6 : bath ? 3.5 : L.sunI); this.sun.userData.dir = new THREE.Vector3(...(indoor ? [.3, 1, -.35] : v.kit === 'bathroom' ? [-.7, .75, .55] : L.dir)).normalize(); this.sun.castShadow = true; const S = quality === 'low' ? 1024 : 2048; this.sun.shadow.mapSize.set(S, S); const c = this.sun.shadow.camera; c.near = 1; c.far = 90; this.sun.shadow.normalBias = .035; this.sun.shadow.bias = -.0004; this.shadowSize(8); this.group.add(this.sun, this.sun.target);
     const rimL = new THREE.DirectionalLight(v.time === 'sunset' ? '#ff9ac0' : bath ? '#ffe2b0' : '#9fd0ff', 1.25); rimL.position.set(-6, 7, -9); this.group.add(rimL);
     if (!indoor && v.kit !== 'bathroom') this.sky(L); this.ground(v.surface as Ground, extent);
-    const b = new Batch(); KITS[v.kit](this, b, new Rng(v.id.length * 77 + 5)); b.build(this.group, true); if (v.kit !== 'bathroom') this.lane(extent); else this.lane(66); this.group.add(this.markers); if (weather !== 'clear') this.precipitation(weather); if (v.crowd > 300) this.cameras();
+    const b = new Batch(); KITS[v.kit](this, b, new Rng(v.id.length * 77 + 5)); b.build(this.group, true); if (v.kit !== 'bathroom') this.lane(extent); else this.lane(110); this.group.add(this.markers); if (weather !== 'clear') this.precipitation(weather); if (v.crowd > 300) this.cameras();
   }
   get accent() { return this.venue.accent; }
   fogColor() { const v = this.venue; return v.kit === 'bathroom' ? '#7d9c8a' : v.indoor ? '#0a1024' : LIGHT[v.time].fog; }
@@ -45,7 +45,7 @@ export class VenueScene {
     const v = this.venue; const put = (k: Ground, w: number, h: number, x: number, z: number, y: number, rep: number, col = '#ffffff') => { const g = groundTexture(k); g.map.repeat.set(w / rep, h / rep); g.bump.repeat.copy(g.map.repeat); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: g.map, bumpMap: g.bump, bumpScale: 1.4, roughness: g.rough, color: col })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; this.group.add(m); return m; };
     if (v.kit === 'stadium') { put(v.surface === 'track' ? 'grass' : (v.surface as Ground), 300, 340, 0, 70, -.03, 12, v.id === 'snow' ? '#e6f1fb' : '#dfffd0'); if (v.surface === 'track') put('track', 34, extent + 40, 0, extent / 2 - 8, 0, 7); }
     else if (v.kit === 'arena') { put('track', 60, extent + 60, 0, extent / 2 - 10, 0, 7, '#b9c6ff'); }
-    else if (v.kit === 'bathroom') put('tile', 150, 150, 0, 40, 0, 40);
+    else if (v.kit === 'bathroom') put('tile', 150, 190, 0, 52, 0, 40);
     else if (v.kit === 'rooftop') put('concrete', 64, extent + 34, 0, extent / 2 - 8, 0, 8, '#8c93a8');
     else put(kind, 460, 460, 0, 90, 0, v.surface === 'grass' ? 11 : 14);
   }
@@ -92,22 +92,22 @@ const bleacher = (b: Batch, seats: Seat[], x: number, z0: number, z1: number, ro
 const KITS: Record<Venue['kit'], KitFn> = {
   bathroom(s, b, r) {
     const wall = (w: number, h: number, x: number, y: number, z: number, ry: number, rep = 14) => { const t = wallTiles('#5f8f76'); t.repeat.set(w / rep, h / rep); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshPhysicalMaterial({ map: t, roughness: .22, clearcoat: .6, bumpMap: t, bumpScale: 1 })); m.position.set(x, y, z); m.rotation.y = ry; m.receiveShadow = true; s.group.add(m); };
-    wall(130, 80, 0, 40, 86, Math.PI); wall(150, 80, 34, 40, 30, -Math.PI / 2); wall(130, 80, 0, 40, -26, 0);
+    wall(130, 80, 0, 40, 134, Math.PI); wall(180, 80, 34, 40, 50, -Math.PI / 2); b.box('#e9dcc2', [6, 26, 133.4], [30, 52, .8]); b.box('#c8b48c', [6, 25, 133], [26, 48, .6], undefined, 'gloss'); b.ball('#ffc928', [-4, 24, 132], 1.2, 'metal'); wall(130, 80, 0, 40, -26, 0);
     // window wall on the left: tiles around a bright window
-    wall(70, 80, -34, 40, -8, Math.PI / 2); wall(70, 80, -34, 40, 78, Math.PI / 2); wall(18, 14, -34, 7, 35, Math.PI / 2); wall(18, 14, -34, 73, 35, Math.PI / 2);
+    wall(70, 80, -34, 40, -8, Math.PI / 2); wall(96, 80, -34, 40, 91, Math.PI / 2); wall(18, 14, -34, 7, 35, Math.PI / 2); wall(18, 14, -34, 73, 35, Math.PI / 2);
     const out = new THREE.Mesh(new THREE.PlaneGeometry(60, 66), new THREE.MeshBasicMaterial({ map: tex(canvas(256, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#fff3c4'); gr.addColorStop(1, '#ffd98a'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 240; i++) { g.fillStyle = r.pick(['#c6c94a', '#a9b83a', '#e6d95c', '#8ca832', '#f4e88a']); g.globalAlpha = .75; g.beginPath(); g.ellipse(r.range(0, 256), r.range(40, 256), r.range(7, 18), r.range(5, 11), r.range(0, 3), 0, 7); g.fill(); } })), toneMapped: false })); out.position.set(-37, 40, 35); out.rotation.y = Math.PI / 2; s.group.add(out);
     const wd = '#e9dcc2'; for (const z of [25, 35, 45]) b.box(wd, [-34, 40, z], [2, 54, 1.7]); for (const y of [13, 40, 67]) b.box(wd, [-34, y, 35], [2, 1.9, 21]); b.box(wd, [-32.6, 12, 35], [5, 1.5, 25]);
     for (let i = 0; i < 4; i++) s.shaft(-17, 25, 26 + i * 5, 5.5, 62, [0, 0, -.95], '#ffdf9a', .16); s.motes(170, [30, 34, 70], '#ffe9b8', .22);
     // tub down the right, loo at the far left, sink pedestal behind
     const tub = '#f6f1e6'; b.box(tub, [27, 8, 40], [15, 14, 62], undefined, 'gloss'); b.cyl(tub, [19.6, 15, 40], 1.7, 1.7, 63, [Math.PI / 2, 0, 0], 'gloss'); for (const z of [14, 66]) b.ball('#c9a24a', [21, 1.6, z], [2.2, 1.6, 2.2], 'metal'); b.cyl('#dfe5ea', [27, 27, 69], 1.1, 1.1, 14, undefined, 'metal'); b.cyl('#dfe5ea', [27, 33, 65], 1, 1, 9, [Math.PI / 2, 0, 0], 'metal');
     const duck = '#ffd23f'; b.ball(duck, [21, 18.4, 26], [2.6, 2, 3.2], 'gloss'); b.ball(duck, [21, 21.4, 24.4], 1.8, 'gloss'); b.cyl('#ff8a1f', [21, 21.1, 22.6], .9, .3, 1.3, [Math.PI / 2, 0, 0], 'gloss'); for (const x of [20.2, 21.8]) b.ball('#111', [x, 22, 23.2], .28, 'gloss');
-    b.ball(tub, [-14, 10, 72], [9, 6, 11], 'gloss', 28); b.cyl(tub, [-14, 4, 73], 5, 6, 8, undefined, 'gloss', 24); b.cyl('#fffaf0', [-14, 14.4, 70], 9.6, 9.6, 1.4, undefined, 'gloss', 32); b.box(tub, [-14, 22, 82], [19, 18, 7], undefined, 'gloss'); b.ball('#d8dee4', [-8, 27, 78], 1, 'metal');
+    b.ball(tub, [-25, 10, 74], [8, 6, 10], 'gloss', 28); b.cyl(tub, [-25, 4, 75], 5, 6, 8, undefined, 'gloss', 24); b.cyl('#fffaf0', [-25, 14.4, 72], 8.6, 8.6, 1.4, undefined, 'gloss', 32); b.box(tub, [-25, 22, 83], [16, 18, 7], undefined, 'gloss'); b.ball('#d8dee4', [-20, 27, 79], 1, 'metal');
     // the shelf from the key art: brush cup, soap dish, pump bottle, towel
     b.box('#cdbfa6', [25, 1, -12], [18, 2, 20]); b.cyl('#e6dcc8', [22, 7, -10], 3.2, 4.4, 10, undefined, 'gloss', 28); for (const [c, x, rx, rz] of [['#2f7fe0', 20.4, .12, .28], ['#d8232f', 22, .05, -.05], ['#4fc332', 23.8, -.1, -.3]] as const) { b.cyl(c, [x, 15, -10], .42, .5, 15, [rx, 0, rz], 'gloss'); b.box('#fff', [x - Math.sin(rz) * 6.6, 21.6, -10.8], [1, 3.6, 1.4], [rx, 0, rz]); }
     b.box('#b9a98e', [25, 2.8, -3.6], [9, 2, 5.4], undefined, 'gloss'); b.ball('#fbf2dc', [25, 4.7, -3.6], [3.7, 1.35, 2], 'gloss'); for (let i = 0; i < 14; i++) b.ball('#ffffff', [r.range(21.5, 28.5), r.range(3.9, 4.6), r.range(-5.4, -1.8)], r.range(.3, .8), 'glass', 10); b.cyl('#6fd04a', [30, 7, -13], 2.6, 2.6, 10, undefined, 'gloss', 24); b.cyl('#dfe5ea', [30, 13.4, -13], .9, .9, 3, undefined, 'metal'); b.cyl('#dfe5ea', [28.6, 15, -13], .5, .4, 5, [0, 0, 1.5], 'metal');
     b.cyl('#dfe5ea', [-31, 22, 4], .6, .6, 22, [Math.PI / 2, 0, 0], 'metal'); b.box('#f4ecdc', [-31, 13.6, 4], [1.6, 18, 13]); for (const y of [7, 8.8, 18]) b.box('#c8202a', [-31, y, 4], [1.75, .8, 13.1]);
     // roll of paper and a loose sheet running along the wall, magazines, bath toys
-    b.cyl('#fbf7ee', [-26, 3.4, 58], 3.4, 3.4, 7, [Math.PI / 2, 0, .3], 'matte', 28); b.box('#fbf7ee', [-21, .06, 56], [9, .08, 6.6], [0, .3, 0]); for (let i = 0; i < 5; i++) b.box(r.pick(['#e2564a', '#3f8fd6', '#f1c232', '#7b52c7']), [-27 + r.range(-.6, .6), .5 + i * .7, 20], [8, .65, 10], [0, r.range(-.3, .3), 0]);
+    b.cyl('#fbf7ee', [-27, 3.4, 54], 3.4, 3.4, 7, [Math.PI / 2, 0, .3], 'matte', 28); b.box('#fbf7ee', [-23, .06, 52], [9, .08, 6.6], [0, .3, 0]); for (let i = 0; i < 5; i++) b.box(r.pick(['#e2564a', '#3f8fd6', '#f1c232', '#7b52c7']), [-27 + r.range(-.6, .6), .5 + i * .7, 20], [8, .65, 10], [0, r.range(-.3, .3), 0]);
     mat(s); for (let i = 0; i < 9; i++) b.ball('#bfe6ff', [r.range(-20, 14), .12, r.range(18, 60)], [r.range(.5, 1.6), .1, r.range(.5, 1.3)], 'glass', 14);
   },
   backyard(s, b, r) {

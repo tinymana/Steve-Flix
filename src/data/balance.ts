@@ -5,8 +5,8 @@ export const BALANCE = {
   maxTime: 24,
   releaseHeight: 2.15,
   launch: {
-    baseSpeed: 11.2,          // m/s with zero power
-    speedPerPower: 0.298,     // m/s per point of POWER
+    baseSpeed: 11.7,          // m/s with zero power
+    speedPerPower: 0.266,     // m/s per point of POWER
     techniqueFloor: 0.9,      // share of energy transferred with zero TECHNIQUE
     techniqueGain: 0.1,
     flexFloor: 0.975,         // FLEXIBILITY lets the finger store more tension
@@ -30,7 +30,7 @@ export const BALANCE = {
     sweepSeconds: 1.15,       // time for the marker to cross the gauge once
   },
   air: { k: 0.00335, magnus: 0.0021, spinDecay: 0.12 },
-  sector: 14,                 // legal landing sector, degrees each side of centre
-  wr: { long: 127.84, high: 51.2, precision: 291, rapid: 214, basketball: 88, trick: 292, sync: 121.4, obstacle: 171.5, golden: 942 } as Record<string, number>,
+  sector: 14,                 // legal landing sector, degrees each side of center
+  wr: { long: 127.84, high: 64.9, precision: 262, rapid: 292, basketball: 160, trick: 275, sync: 126.5, obstacle: 151.2, golden: 972 } as Record<string, number>,
 };
 export type Grade = 'LEGENDARY' | 'PERFECT' | 'GREAT' | 'GOOD' | 'EARLY' | 'LATE' | 'DISASTROUS';
